@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOKUJI｜ビジネス書は、目次から読めばいい。</title>
-<meta name="description" content="MOKUJIは、話題のビジネス書や名著を目次単位で要約し、1冊15分の音声で届ける読書サブスクです。第1弾は福澤諭吉『学問のすゝめ』。ラジオ対談・朗読・全文テキストで無料公開中。">
+<meta name="description" content="MOKUJIは、話題のビジネス書や名著を目次単位で要約し、1冊15分の音声で届ける読書サブスクです。福澤諭吉『学問のすゝめ』、孫武『孫子』など名著を音声と全文テキストで無料公開中。">
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -65,6 +65,11 @@ nav a:not(.btn){color:var(--ink);text-decoration:none}
 .note{margin:18px 0 0;font-size:13px;color:var(--muted)}
 .player-wrap{flex:1 1 380px;min-width:0;display:flex;justify-content:center}
 
+/* 本の切り替えタブ（ヒーロープレイヤー内） */
+.book-switch-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px;padding:4px;border-radius:14px;background:rgba(0,0,0,.22)}
+.book-switch-mini button{border:0;border-radius:10px;padding:8px 10px;background:transparent;color:var(--green-soft);font-size:13px;font-weight:700;cursor:pointer;line-height:1.35}
+.book-switch-mini button[aria-selected="true"]{background:var(--accent);color:var(--ink)}
+
 /* ===== player（ラジオ対談 / 朗読） ===== */
 .player{width:100%;max-width:420px;background:var(--green);border-radius:28px;padding:28px;color:#fff}
 .player .label{margin:0;font-size:13px;letter-spacing:.1em;color:var(--green-soft)}
@@ -73,6 +78,7 @@ nav a:not(.btn){color:var(--ink);text-decoration:none}
 .mode-tabs{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--green-2)}
 .tab{border:0;border-radius:10px;padding:10px 6px;background:transparent;color:var(--green-soft);font-size:14px;font-weight:700;line-height:1.4;cursor:pointer}
 .tab[aria-selected="true"]{background:#fff;color:var(--ink)}
+.tab:disabled{opacity:.4;cursor:not-allowed}
 .p-status{margin:14px 0 0;font-size:14px;line-height:1.6;color:var(--green-soft);min-height:3.2em}
 .p-row{margin-top:10px;display:flex;align-items:center;gap:10px}
 .p-play{flex:1;min-height:48px;border:0;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
@@ -96,7 +102,20 @@ nav a:not(.btn){color:var(--ink);text-decoration:none}
 .features{margin-top:48px;display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .features h3{margin-top:18px;font-weight:700;font-size:22px}
 
-/* book（今週の1冊） */
+/* 本棚カード（複数冊切り替え） */
+.shelf{margin:28px 0 36px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.shelf-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:22px 24px;border-radius:20px;border:2px solid var(--line);background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.shelf-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.shelf-card[aria-selected="true"]{border-color:var(--green);background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(31,77,63,.16)}
+.shelf-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--green-soft);color:var(--green)}
+.shelf-card[aria-selected="true"] .shelf-badge{background:var(--accent);color:var(--ink)}
+.shelf-title{margin-top:10px;font-family:var(--display);font-weight:900;font-size:22px;line-height:1.35}
+.shelf-author{margin-top:2px;font-size:14px;color:var(--muted)}
+.shelf-card[aria-selected="true"] .shelf-author{color:var(--green-soft)}
+.shelf-desc{margin-top:10px;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.shelf-card[aria-selected="true"] .shelf-desc{color:#E4EFEA}
+
+/* book（無料公開中の本） */
 .book-head .h2 small{display:block;margin-top:6px;font-size:clamp(17px,1.8vw,21px);font-weight:700;color:var(--ink-2)}
 .book-meta{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .book-meta li{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px}
@@ -208,7 +227,7 @@ footer{border-top:1px solid var(--line-2)}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TN5C5GR8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<!-- 本編の音声（リポジトリ直下）：ラジオ対談ver ／ 朗読ver -->
+<!-- 本編の音声（リポジトリ直下） -->
 <audio id="radio-audio" src="gakumon.m4a" preload="metadata"></audio>
 <audio id="reading-audio" src="gakumon-reading.m4a" preload="metadata"></audio>
 
@@ -220,7 +239,7 @@ footer{border-top:1px solid var(--line-2)}
     </a>
     <nav aria-label="メインメニュー">
       <a href="#features">特徴</a>
-      <a href="#book" data-cta="nav_book">今週の1冊</a>
+      <a href="#book" data-cta="nav_book">無料公開中の本（2冊）</a>
       <a href="#how">使い方</a>
       <a href="#pricing">料金</a>
       <a href="#faq">よくある質問</a>
@@ -237,7 +256,7 @@ footer{border-top:1px solid var(--line-2)}
     <p class="lead">MOKUJIは、話題のビジネス書や名著を「目次」単位で要約し、1冊15分の音声で届ける読書サブスクです。通勤中に、要点だけを。気になった章だけを深く。</p>
     <div class="actions">
       <a class="btn btn-accent" href="#cta" data-cta="hero_trial" data-plan="standard">14日間無料で試す</a>
-      <a class="btn btn-outline" href="#book" data-cta="hero_book">無料公開中の1冊を読む</a>
+      <a class="btn btn-outline" href="#book" data-cta="hero_book">無料公開中の2冊を読む</a>
     </div>
     <p class="note">無料期間中に解約すれば料金はかかりません</p>
   </div>
@@ -245,9 +264,13 @@ footer{border-top:1px solid var(--line-2)}
   <div class="player-wrap">
     <!-- プレイヤー①（ヒーロー） -->
     <div class="player mplayer" data-pid="hero">
+      <div class="book-switch-mini" role="tablist" aria-label="本の選択">
+        <button type="button" class="js-book-btn" data-book="gakumon" aria-selected="true">📘 学問のすゝめ</button>
+        <button type="button" class="js-book-btn" data-book="sonshi" aria-selected="false">📕 孫子（NEW）</button>
+      </div>
       <p class="label">いま聴ける本</p>
-      <p class="title">学問のすゝめ</p>
-      <p class="meta">福澤諭吉 ・ 全6章</p>
+      <p class="title js-p-title">学問のすゝめ</p>
+      <p class="meta js-p-meta">福澤諭吉 ・ 全6章</p>
       <div class="mode-tabs" role="tablist" aria-label="再生モード">
         <button type="button" class="tab" role="tab" data-mode="radio" aria-selected="true">🎧 ラジオ対談ver</button>
         <button type="button" class="tab" role="tab" data-mode="read" aria-selected="false">📖 朗読ver（テキスト連動）</button>
@@ -267,14 +290,7 @@ footer{border-top:1px solid var(--line-2)}
         <button type="button" data-rate="1.25">1.25x</button>
         <button type="button" data-rate="1.5">1.5x</button>
       </div>
-      <ol class="chapters">
-        <li><button type="button" class="chap-btn" data-ch="0">はじめに 有名な一文の「続き」</button></li>
-        <li><button type="button" class="chap-btn" data-ch="1">第1章 天は人の上に人を造らず</button></li>
-        <li><button type="button" class="chap-btn" data-ch="2">第2章 学ぶ人と学ばない人の差</button></li>
-        <li><button type="button" class="chap-btn" data-ch="3">第3章 一身独立して一国独立す</button></li>
-        <li><button type="button" class="chap-btn" data-ch="4">第4章 実学のすすめ</button></li>
-        <li><button type="button" class="chap-btn" data-ch="5">まとめ 明日から何を変えるか</button></li>
-      </ol>
+      <ol class="chapters js-hero-chapters"></ol>
       <a class="player-link" href="#fulltext" data-cta="hero_player_fulltext"><span>本編の全文テキストを読む</span><span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -316,90 +332,55 @@ footer{border-top:1px solid var(--line-2)}
   </div>
 </section>
 
-<!-- ===== 今週の1冊：学問のすゝめ ===== -->
+<!-- ===== 無料公開中の本（本棚切り替え対応） ===== -->
 <section id="book" class="section sand">
   <div class="wrap">
     <div class="book-head">
-      <p class="eyebrow">FREE SAMPLE｜今週の1冊</p>
-      <h2 class="h2">15分でわかる『学問のすゝめ』（福澤諭吉）<small>現代のビジネスパーソンが学ぶべき「自立」の教科書</small></h2>
+      <p class="eyebrow">FREE SAMPLE｜無料公開中のラインナップ</p>
+      <h2 class="h2">タップして本を切り替える<small>名著の要点を「音声＋目次連動テキスト」で体験できます</small></h2>
     </div>
-    <ul class="book-meta">
-      <li><b>著者</b> 福澤諭吉</li>
-      <li><b>ジャンル</b> キャリア・仕事術 / 古典名著</li>
-      <li><b>所要時間</b> 聴く時間 15分 / 読む時間 3分</li>
-    </ul>
+
+    <!-- 本棚カード（2冊切り替え） -->
+    <div class="shelf" role="tablist" aria-label="無料公開中の本を選択">
+      <button type="button" class="shelf-card js-book-btn" data-book="gakumon" aria-selected="true">
+        <span class="shelf-badge">第1弾 ｜ キャリア・自立</span>
+        <span class="shelf-title">15分でわかる『学問のすゝめ』</span>
+        <span class="shelf-author">福澤諭吉 ・ ラジオ対談＆朗読ver</span>
+        <span class="shelf-desc">「天は人の上に人を造らず」の厳しい続きとは？変化の時代を生き抜く自立の教科書。</span>
+      </button>
+      <button type="button" class="shelf-card js-book-btn" data-book="sonshi" aria-selected="false">
+        <span class="shelf-badge">第2弾 NEW ｜ 経営戦略・交渉術</span>
+        <span class="shelf-title">15分でわかる『孫子』</span>
+        <span class="shelf-author">孫武 ・ 朗読ver（テキスト連動）</span>
+        <span class="shelf-desc">「彼を知り己を知れば百戦殆うからず」。消耗戦を避け、戦わずして勝つ戦略のバイブル。</span>
+      </button>
+    </div>
+
+    <div id="book-detail-head" class="book-head">
+      <h3 class="h2" id="js-book-heading">15分でわかる『学問のすゝめ』（福澤諭吉）<small id="js-book-subheading">現代のビジネスパーソンが学ぶべき「自立」の教科書</small></h3>
+    </div>
+    <ul class="book-meta" id="js-book-meta"></ul>
 
     <div class="book-layout">
       <aside class="toc" aria-label="この本の目次">
         <p>MOKUJI ── この本の目次</p>
-        <ol>
-          <li><a href="#ch-0" data-ch="0" data-cta="toc_intro">はじめに 有名な一文の「続き」</a></li>
-          <li><a href="#ch-1" data-ch="1" data-cta="toc_ch1">第1章 天は人の上に人を造らず</a></li>
-          <li><a href="#ch-2" data-ch="2" data-cta="toc_ch2">第2章 学ぶ人と学ばない人の差</a></li>
-          <li><a href="#ch-3" data-ch="3" data-cta="toc_ch3">第3章 一身独立して一国独立す</a></li>
-          <li><a href="#ch-4" data-ch="4" data-cta="toc_ch4">第4章 実学のすすめ</a></li>
-          <li><a href="#ch-5" data-ch="5" data-cta="toc_summary">まとめ 明日から何を変えるか</a></li>
-        </ol>
+        <ol id="js-toc-list"></ol>
         <p class="total">全6章。目次をタップすると本編の該当章へ移動します。朗読verでは、再生中の章がここに表示されます。</p>
       </aside>
 
       <article class="book-body">
         <!-- 3分ダイジェスト -->
         <h3 class="block-label">⏱ 3分ダイジェスト<small>3つの要点</small></h3>
-
-        <div id="book-intro" class="card intro">
-          <p class="quote">「天は人の上に人を造らず、人の下に人を造らず」</p>
-          <p>——あまりにも有名なこの一文には、実は「でも、学んだ人と学ばない人の間には圧倒的な差がつく」という厳しい続きがあります。明治時代に書かれたベストセラー『学問のすゝめ』から、変化の激しい現代を生き抜くビジネスパーソンに必要な「自立と学びの本質」を15分でわかりやすく解説します。</p>
-        </div>
-
-        <div id="point-1" class="card point">
-          <p class="pnum" aria-hidden="true">1</p>
-          <p class="chap">要点 1 ／ 第1〜2章</p>
-          <h3>「天は人の上に人を造らず」の本当の意味</h3>
-          <div>
-            <p class="body">生まれつき賢い人・愚かな人の差はないが、学問をしたかしないかで豊かな人と貧しい人の差が生まれる。現代のビジネスにおける「入社時は同じスタートラインだが、日々の学びを続けるかで市場価値に大きな差がつく」という事実と同じです。</p>
-            <span class="keyword">キーワード：学ぶか、学ばないか</span>
-          </div>
-        </div>
-
-        <div id="point-2" class="card point">
-          <p class="pnum" aria-hidden="true">2</p>
-          <p class="chap">要点 2 ／ 第3章</p>
-          <h3>会社や組織に依存しない「独立自尊」の働き方</h3>
-          <div>
-            <p class="body">「一身独立して一国独立す」。誰かや組織に頼りきりの状態から抜け出し、自分の頭で考え、自分の力で稼ぎ、自分の責任で判断すること。終身雇用が当たり前ではなくなった現代において、「どこでも通用する個人の力」をつけることは福澤諭吉が説いた自立そのものです。</p>
-            <span class="keyword">キーワード：一身独立して一国独立す</span>
-          </div>
-        </div>
-
-        <div id="point-3" class="card point">
-          <p class="pnum" aria-hidden="true">3</p>
-          <p class="chap">要点 3 ／ 第4章</p>
-          <h3>明日から使える「実学（じつがく）」のすすめ</h3>
-          <div>
-            <p class="body">机上の空論を覚えるだけの勉強ではなく、日常の仕事や生活ですぐに役立つ生きた知識＝「実学」を重視しました。「今の仕事にどう活かせるか？」「明日から何を変えるか？」という視点で学ぶことが本当の意味での学問です。</p>
-            <span class="keyword">キーワード：実学</span>
-          </div>
-        </div>
-
-        <div class="card next">
-          <p class="chap">まとめ</p>
-          <h3>明日から何を変えるか</h3>
-          <ul>
-            <li>今週、自分の市場価値を上げるために学ぶテーマを1つ決める</li>
-            <li>会社の看板がなくても通用する自分の強みは何か、書き出してみる</li>
-            <li>読んだ・聴いた内容は「明日の仕事でどう使うか」まで1行でメモする</li>
-          </ul>
-        </div>
+        <div id="js-digest-container" style="display:flex;flex-direction:column;gap:20px"></div>
 
         <!-- 本編を聴く・読む -->
-        <h3 id="listen" class="block-label">🎧 本編を聴く・読む<small>ラジオ対談ver ／ 朗読ver</small></h3>
+        <h3 id="listen" class="block-label">🎧 本編を聴く・読む<small>音声プレイヤー</small></h3>
         <div class="listen">
-          <!-- プレイヤー②（今週の1冊） -->
+          <!-- プレイヤー②（本編） -->
           <div class="player mplayer" data-pid="book">
             <p class="label">本編</p>
-            <p class="title">15分でわかる『学問のすゝめ』</p>
-            <p class="meta">ラジオ対談で聴く、または全文テキストと一緒に朗読で聴く</p>
+            <p class="title js-p-title">15分でわかる『学問のすゝめ』</p>
+            <p class="meta js-p-meta">ラジオ対談で聴く、または全文テキストと一緒に朗読で聴く</p>
             <div class="mode-tabs" role="tablist" aria-label="再生モード">
               <button type="button" class="tab" role="tab" data-mode="radio" aria-selected="true">🎧 ラジオ対談ver</button>
               <button type="button" class="tab" role="tab" data-mode="read" aria-selected="false">📖 朗読ver（テキスト連動）</button>
@@ -422,57 +403,10 @@ footer{border-top:1px solid var(--line-2)}
           </div>
         </div>
 
-        <!-- 本編の全文テキスト（朗読verはここを1段落ずつ読み上げる） -->
+        <!-- 本編の全文テキスト -->
         <div id="fulltext" class="fulltext">
           <h3 class="block-label">📖 本編の全文テキスト<small>全6章・目次連動</small></h3>
-          <p class="ft-title rd" data-ch="0" style="margin-top:18px">【MOKUJI 本編】15分でわかる『学問のすゝめ』（福澤諭吉）</p>
-          <p class="ft-sub rd" data-ch="0">〜現代のビジネスパーソンが学ぶべき「自立」の教科書〜</p>
-          <p class="ft-note">朗読verで再生すると、読んでいる段落がハイライトされます。各章の「この章から朗読」から、その章の頭から聴けます。</p>
-
-          <section id="ch-0" class="chapter" data-ch="0">
-            <div class="ch-head"><h4 class="rd" data-ch="0">はじめに：有名な一文の「続き」を知っていますか？</h4><button type="button" class="ch-play" data-ch="0">▶ この章から朗読</button></div>
-            <p class="rd ft-quote" data-ch="0">「天は人の上に人を造らず、人の下に人を造らず」</p>
-            <p class="rd" data-ch="0">おそらく誰もが一度は聞いたことがある、福澤諭吉『学問のすゝめ』の冒頭の一節です。</p>
-            <p class="rd" data-ch="0">多くの人はこの言葉を「人間はみんな平等である」という意味だけで覚えています。しかし、実はこの直後に、私たちの背筋が凍るような厳しい続きが書かれていることをご存知でしょうか。</p>
-            <p class="rd" data-ch="0">福澤諭吉はこう続けました。「……と言えり。されども今、広くこの人間世界を見渡すに、賢き人あり、愚かなる人あり、貧しきもあり、富めるもあり、貴人もあり、下人もありて、その有様雲と泥との相違あるに似たるは何ぞや」。</p>
-            <p class="rd" data-ch="0">つまり、「天はみんなを平等に造ったはずなのに、現実の世界を見渡すと、賢い人と愚かな人、豊かな人と貧しい人、雲と泥ほどの圧倒的な差がついている。それは一体なぜなのか？」と問いかけているのです。</p>
-          </section>
-
-          <section id="ch-1" class="chapter" data-ch="1">
-            <div class="ch-head"><h4 class="rd" data-ch="1">第1章：天は人の上に人を造らず</h4><button type="button" class="ch-play" data-ch="1">▶ この章から朗読</button></div>
-            <p class="rd" data-ch="1">なぜ雲と泥ほどの差がつくのか。福澤諭吉の答えはたった一つ、「学問をしたか、しなかったか」です。</p>
-            <p class="rd" data-ch="1">生まれつき頭が良いとか、家柄が良いとかいった違いではありません。ただ「学んだか、学ばなかったか」という後天的な行動の差だけが、人生の豊かさや自由度を決定づけると断言しています。</p>
-            <p class="rd" data-ch="1">これは現代のビジネスパーソンにもまったく同じことが言えます。新卒で入社した瞬間は、同期みんながほぼ同じスタートラインに立っています。しかし、3年後、5年後、10年後には、市場価値にも年収にも、仕事の選択肢にも大きな差が生まれます。その分かれ道は、日々の仕事の中で「学び続けているか、現状に甘んじて学びを止めているか」の積み重ねなのです。</p>
-          </section>
-
-          <section id="ch-2" class="chapter" data-ch="2">
-            <div class="ch-head"><h4 class="rd" data-ch="2">第2章：学ぶ人と学ばない人の差</h4><button type="button" class="ch-play" data-ch="2">▶ この章から朗読</button></div>
-            <p class="rd" data-ch="2">では、学ばない人はどうなってしまうのでしょうか。福澤諭吉は「人学ばざれば智なし、智なき者は愚人なり」と厳しく指摘します。ここでいう「愚人」とは、単に知識がない人のことではありません。「自分の頭で考えず、誰かの意見や世間の空気に流されてしまう人」のことです。</p>
-            <p class="rd" data-ch="2">たとえば、会社の方針が急に変わったとき、あるいはAIの進化によって今までのやり方が通用しなくなったとき、学びを止めている人は文句を言うか、誰かが助けてくれるのを待つことしかできません。一方で、学び続けている人は「じゃあ次はこう動こう」「この新しいスキルを身につけよう」と自分で状況を打開できます。学ぶことは、変化の激しい時代において自分の身を守る最大の武器なのです。</p>
-          </section>
-
-          <section id="ch-3" class="chapter" data-ch="3">
-            <div class="ch-head"><h4 class="rd" data-ch="3">第3章：一身独立して一国独立す</h4><button type="button" class="ch-play" data-ch="3">▶ この章から朗読</button></div>
-            <p class="rd" data-ch="3">『学問のすゝめ』全体を貫く最も重要なキーワードが「独立自尊（どくりつじそん）」です。そして福澤は「一身独立して一国独立す」と説きました。</p>
-            <p class="rd" data-ch="3">これは「一人ひとりの個人が精神的にも経済的にも自立して初めて、国全体が独立できる」という意味です。現代の働き方に置き換えるなら、「社員一人ひとりが自立して初めて、強いチームや会社がつくれる」ということです。</p>
-            <p class="rd" data-ch="3">終身雇用が当たり前ではなくなった今、一つの会社に依存しきる働き方には大きなリスクがあります。「会社の看板が外れたとき、自分には何ができるのか？」「自分の力で価値を生み出せるか？」。誰かに頼りきりの状態から抜け出し、自分の頭で考え、自分の力で稼ぎ、自分の責任で判断すること。この「個人の自立」こそが、福澤諭吉が150年前に私たちへ残した最大のメッセージです。</p>
-          </section>
-
-          <section id="ch-4" class="chapter" data-ch="4">
-            <div class="ch-head"><h4 class="rd" data-ch="4">第4章：実学（じつがく）のすすめ</h4><button type="button" class="ch-play" data-ch="4">▶ この章から朗読</button></div>
-            <p class="rd" data-ch="4">では、具体的にどんな学問をすればよいのでしょうか。福澤諭吉は、難しい古典を暗記したり、詩を作ったりするだけの「机上の空論」を批判し、日常の生活や仕事ですぐに役立つ生きた知識＝「実学（じつがく）」を学ぶべきだと主張しました。</p>
-            <p class="rd" data-ch="4">現代でいえば、営業の現場で使える交渉術、数字を読み解く会計やデータ分析、AIを使いこなすITスキル、チームを動かすマネジメントなど、すべて立派な「実学」です。</p>
-            <p class="rd" data-ch="4">大切なのは、「知識をコレクションすること」ではなく、「今の仕事にどう活かせるか？」「明日から何を変えるか？」という視点で学ぶことです。1冊の本からたった1つでも行動を変えられるヒントを得られたなら、それこそが本当の意味での「実学」なのです。</p>
-          </section>
-
-          <section id="ch-5" class="chapter" data-ch="5">
-            <div class="ch-head"><h4 class="rd" data-ch="5">まとめ：明日から何を変えるか</h4><button type="button" class="ch-play" data-ch="5">▶ この章から朗読</button></div>
-            <p class="rd" data-ch="5">ここまで『学問のすゝめ』の核心を4つの章で振り返ってきました。最後に、明日からすぐに取り組める3つのアクションをお伝えします。</p>
-            <p class="rd" data-ch="5">1つ目は、「今週、自分の市場価値を上げるために学ぶテーマを1つ決めること」。</p>
-            <p class="rd" data-ch="5">2つ目は、「会社の看板がなくても通用する自分の強みは何か、紙に書き出してみること」。</p>
-            <p class="rd" data-ch="5">3つ目は、「本や音声で学んだ内容は、明日の仕事でどう使うかまで1行でメモすること」。</p>
-            <p class="rd" data-ch="5">「天は人の上に人を造らず、人の下に人を造らず」。今日の小さな学びの選択が、5年後、10年後のあなたの自由をつくります。ぜひ明日の通勤時間から、新しい1ページを開いてみてください。</p>
-          </section>
+          <div id="js-fulltext-container"></div>
         </div>
 
         <div class="book-cta">
@@ -541,7 +475,7 @@ footer{border-top:1px solid var(--line-2)}
     <h2 class="h2">よくある質問</h2>
     <dl>
       <div><dt>Q. 無料期間が終わると自動で課金されますか？</dt><dd>はい。無料期間終了日の前日までにアプリの設定画面から解約すれば、料金は一切かかりません。</dd></div>
-      <div><dt>Q. どんな本が聴けますか？</dt><dd>ビジネス・自己啓発・テクノロジーを中心に、まずは厳選した名著から順次公開中です。第1弾は福澤諭吉『<a href="#book" data-cta="faq_book">学問のすゝめ</a>』。今後も毎週新しいタイトルを追加していきます。</dd></div>
+      <div><dt>Q. どんな本が聴けますか？</dt><dd>ビジネス・自己啓発・テクノロジーを中心に、まずは厳選した名著から順次公開中です。現在は福澤諭吉『<a href="#book" data-cta="faq_book">学問のすゝめ</a>』と孫武『<a href="#book" data-cta="faq_book_sonshi">孫子</a>』を無料公開中。今後も毎週新しいタイトルを追加していきます。</dd></div>
       <div><dt>Q. 要約だけで本当に身につきますか？</dt><dd>MOKUJIは「全部読む前の地図」として設計しています。気になった章は原書の該当ページへすぐ移動できるので、深く読みたい部分にだけ時間を使えます。</dd></div>
     </dl>
   </div>
@@ -552,7 +486,6 @@ footer{border-top:1px solid var(--line-2)}
     <div class="cta-box">
       <h2>明日の通勤から、1冊。</h2>
       <p>まずは14日間、全タイトルを無料でお試しください。</p>
-      <!-- HubSpotの「収集フォーム」で自動取り込みされるフォーム（id・name属性は変えない） -->
       <form id="signup-form" name="mokuji-trial-signup">
         <label class="sr-only" for="email">メールアドレス</label>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="メールアドレス" required>
@@ -574,10 +507,7 @@ footer{border-top:1px solid var(--line-2)}
 </footer>
 
 <script>
-  // ===== GTM用のイベント送信（GA4のイベントとして計測する） =====
   window.dataLayer = window.dataLayer || [];
-
-  // どのプランのボタンから来たか（フォーム送信時に一緒に送る）
   var selectedPlan = 'none';
   var signupButton = document.getElementById('signup-button');
   var planNote = document.getElementById('plan-note');
@@ -593,7 +523,6 @@ footer{border-top:1px solid var(--line-2)}
     }
   }
 
-  // CTAクリック：どのボタンが押されたかを cta_id で送る
   document.querySelectorAll('[data-cta]').forEach(function (el) {
     el.addEventListener('click', function () {
       if (el.dataset.plan) setPlan(el.dataset.plan);
@@ -606,7 +535,6 @@ footer{border-top:1px solid var(--line-2)}
     });
   });
 
-  // フォーム送信：GA4推奨イベント generate_lead（plan付き）
   var form = document.getElementById('signup-form');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -618,46 +546,246 @@ footer{border-top:1px solid var(--line-2)}
 </script>
 
 <script>
-  // ===== 本編プレイヤー（ラジオ対談ver：gakumon.m4a ／ 朗読ver：gakumon-reading.m4a） =====
+  // ===== 複数冊データ＆プレイヤー制御 =====
   (function () {
-    var CH_NAMES = ['はじめに', '第1章 天は人の上に人を造らず', '第2章 学ぶ人と学ばない人の差', '第3章 一身独立して一国独立す', '第4章 実学のすすめ', 'まとめ 明日から何を変えるか'];
+    var BOOKS = {
+      gakumon: {
+        shortTitle: '学問のすゝめ',
+        fullTitle: '15分でわかる『学問のすゝめ』（福澤諭吉）',
+        subTitle: '現代のビジネスパーソンが学ぶべき「自立」の教科書',
+        author: '福澤諭吉',
+        genre: 'キャリア・仕事術 / 古典名著',
+        time: '聴く時間 15分 / 読む時間 3分',
+        radioSrc: 'gakumon.m4a',
+        readSrc: 'gakumon-reading.m4a',
+        chNames: [
+          'はじめに 有名な一文の「続き」',
+          '第1章 天は人の上に人を造らず',
+          '第2章 学ぶ人と学ばない人の差',
+          '第3章 一身独立して一国独立す',
+          '第4章 実学のすすめ',
+          'まとめ 明日から何を変えるか'
+        ],
+        readParaTimes: [
+          0, 9.8, 17.5, 25.0, 36.0, 51.0, 67.0, 102.0,
+          125.0, 134.0, 149.0, 168.0,
+          205.0, 214.0, 247.0,
+          291.0, 301.0, 315.0, 333.0,
+          367.0, 373.0, 399.0, 422.0,
+          446.0, 453.0, 465.0, 475.0, 486.0, 498.0
+        ],
+        introQuote: '「天は人の上に人を造らず、人の下に人を造らず」',
+        introBody: '——あまりにも有名なこの一文には、実は「でも、学んだ人と学ばない人の間には圧倒的な差がつく」という厳しい続きがあります。明治時代に書かれたベストセラー『学問のすゝめ』から、変化の激しい現代を生き抜くビジネスパーソンに必要な「自立と学びの本質」を15分でわかりやすく解説します。',
+        points: [
+          {
+            chap: '要点 1 ／ 第1〜2章',
+            title: '「天は人の上に人を造らず」の本当の意味',
+            body: '生まれつき賢い人・愚かな人の差はないが、学問をしたかしないかで豊かな人と貧しい人の差が生まれる。現代のビジネスにおける「入社時は同じスタートラインだが、日々の学びを続けるかで市場価値に大きな差がつく」という事実と同じです。',
+            keyword: 'キーワード：学ぶか、学ばないか'
+          },
+          {
+            chap: '要点 2 ／ 第3章',
+            title: '会社や組織に依存しない「独立自尊」の働き方',
+            body: '「一身独立して一国独立す」。誰かや組織に頼りきりの状態から抜け出し、自分の頭で考え、自分の力で稼ぎ、自分の責任で判断すること。終身雇用が当たり前ではなくなった現代において、「どこでも通用する個人の力」をつけることは福澤諭吉が説いた自立そのものです。',
+            keyword: 'キーワード：一身独立して一国独立す'
+          },
+          {
+            chap: '要点 3 ／ 第4章',
+            title: '明日から使える「実学（じつがく）」のすすめ',
+            body: '机上の空論を覚えるだけの勉強ではなく、日常の仕事や生活ですぐに役立つ生きた知識＝「実学」を重視しました。「今の仕事にどう活かせるか？」「明日から何を変えるか？」という視点で学ぶことが本当の意味での学問です。',
+            keyword: 'キーワード：実学'
+          }
+        ],
+        actions: [
+          '今週、自分の市場価値を上げるために学ぶテーマを1つ決める',
+          '会社の看板がなくても通用する自分の強みは何か、書き出してみる',
+          '読んだ・聴いた内容は「明日の仕事でどう使うか」まで1行でメモする'
+        ],
+        ftHeadTitle: '【MOKUJI 本編】15分でわかる『学問のすゝめ』（福澤諭吉）',
+        ftHeadSub: '〜現代のビジネスパーソンが学ぶべき「自立」の教科書〜',
+        chapters: [
+          {
+            title: 'はじめに：有名な一文の「続き」を知っていますか？',
+            paras: [
+              { text: '「天は人の上に人を造らず、人の下に人を造らず」', quote: true },
+              { text: 'おそらく誰もが一度は聞いたことがある、福澤諭吉『学問のすゝめ』の冒頭の一節です。' },
+              { text: '多くの人はこの言葉を「人間はみんな平等である」という意味だけで覚えています。しかし、実はこの直後に、私たちの背筋が凍るような厳しい続きが書かれていることをご存知でしょうか。' },
+              { text: '福澤諭吉はこう続けました。「……と言えり。されども今、広くこの人間世界を見渡すに、賢き人あり、愚かなる人あり、貧しきもあり、富めるもあり、貴人もあり、下人もありて、その有様雲と泥との相違あるに似たるは何ぞや」。' },
+              { text: 'つまり、「天はみんなを平等に造ったはずなのに、現実の世界を見渡すと、賢い人と愚かな人、豊かな人と貧しい人、雲と泥ほどの圧倒的な差がついている。それは一体なぜなのか？」と問いかけているのです。' }
+            ]
+          },
+          {
+            title: '第1章：天は人の上に人を造らず',
+            paras: [
+              { text: 'なぜ雲と泥ほどの差がつくのか。福澤諭吉の答えはたった一つ、「学問をしたか、しなかったか」です。' },
+              { text: '生まれつき頭が良いとか、家柄が良いとかいった違いではありません。ただ「学んだか、学ばなかったか」という後天的な行動の差だけが、人生の豊かさや自由度を決定づけると断言しています。' },
+              { text: 'これは現代のビジネスパーソンにもまったく同じことが言えます。新卒で入社した瞬間は、同期みんながほぼ同じスタートラインに立っています。しかし、3年後、5年後、10年後には、市場価値にも年収にも、仕事の選択肢にも大きな差が生まれます。その分かれ道は、日々の仕事の中で「学び続けているか、現状に甘んじて学びを止めているか」の積み重ねなのです。' }
+            ]
+          },
+          {
+            title: '第2章：学ぶ人と学ばない人の差',
+            paras: [
+              { text: 'では、学ばない人はどうなってしまうのでしょうか。福澤諭吉は「人学ばざれば智なし、智なき者は愚人なり」と厳しく指摘します。ここでいう「愚人」とは、単に知識がない人のことではありません。「自分の頭で考えず、誰かの意見や世間の空気に流されてしまう人」のことです。' },
+              { text: 'たとえば、会社の方針が急に変わったとき、あるいはAIの進化によって今までのやり方が通用しなくなったとき、学びを止めている人は文句を言うか、誰かが助けてくれるのを待つことしかできません。一方で、学び続けている人は「じゃあ次はこう動こう」「この新しいスキルを身につけよう」と自分で状況を打開できます。学ぶことは、変化の激しい時代において自分の身を守る最大の武器なのです。' }
+            ]
+          },
+          {
+            title: '第3章：一身独立して一国独立す',
+            paras: [
+              { text: '『学問のすゝめ』全体を貫く最も重要なキーワードが「独立自尊（どくりつじそん）」です。そして福澤は「一身独立して一国独立す」と説きました。' },
+              { text: 'これは「一人ひとりの個人が精神的にも経済的にも自立して初めて、国全体が独立できる」という意味です。現代の働き方に置き換えるなら、「社員一人ひとりが自立して初めて、強いチームや会社がつくれる」ということです。' },
+              { text: '終身雇用が当たり前ではなくなった今、一つの会社に依存しきる働き方には大きなリスクがあります。「会社の看板が外れたとき、自分には何ができるのか？」「自分の力で価値を生み出せるか？」。誰かに頼りきりの状態から抜け出し、自分の頭で考え、自分の力で稼ぎ、自分の責任で判断すること。この「個人の自立」こそが、福澤諭吉が150年前に私たちへ残した最大のメッセージです。' }
+            ]
+          },
+          {
+            title: '第4章：実学（じつがく）のすすめ',
+            paras: [
+              { text: 'では、具体的にどんな学問をすればよいのでしょうか。福澤諭吉は、難しい古典を暗記したり、詩を作ったりするだけの「机上の空論」を批判し、日常の生活や仕事ですぐに役立つ生きた知識＝「実学（じつがく）」を学ぶべきだと主張しました。' },
+              { text: '現代でいえば、営業の現場で使える交渉術、数字を読み解く会計やデータ分析、AIを使いこなすITスキル、チームを動かすマネジメントなど、すべて立派な「実学」です。' },
+              { text: '大切なのは、「知識をコレクションすること」ではなく、「今の仕事にどう活かせるか？」「明日から何を変えるか？」という視点で学ぶことです。1冊の本からたった1つでも行動を変えられるヒントを得られたなら、それこそが本当の意味での「実学」なのです。' }
+            ]
+          },
+          {
+            title: 'まとめ：明日から何を変えるか',
+            paras: [
+              { text: 'ここまで『学問のすゝめ』の核心を4つの章で振り返ってきました。最後に、明日からすぐに取り組める3つのアクションをお伝えします。' },
+              { text: '1つ目は、「今週、自分の市場価値を上げるために学ぶテーマを1つ決めること」。' },
+              { text: '2つ目は、「会社の看板がなくても通用する自分の強みは何か、紙に書き出してみること」。' },
+              { text: '3つ目は、「本や音声で学んだ内容は、明日の仕事でどう使うかまで1行でメモすること」。' },
+              { text: '「天は人の上に人を造らず、人の下に人を造らず」。今日の小さな学びの選択が、5年後、10年後のあなたの自由をつくります。ぜひ明日の通勤時間から、新しい1ページを開いてみてください。' }
+            ]
+          }
+        ]
+      },
 
-    // 朗読ver（gakumon-reading.m4a）で、全文テキストの各段落が始まる位置（秒）。
-    // 全文テキストの .rd 要素（タイトル・見出し・段落）と同じ順番・同じ数（29個）。
-    // 音声を作り直したときは、ここの数字を合わせてください。
-    var READ_PARA_TIMES = [
-      0, 9.8, 17.5, 25.0, 36.0, 51.0, 67.0, 102.0,     // タイトル〜はじめに
-      125.0, 134.0, 149.0, 168.0,                      // 第1章
-      205.0, 214.0, 247.0,                             // 第2章
-      291.0, 301.0, 315.0, 333.0,                      // 第3章
-      367.0, 373.0, 399.0, 422.0,                      // 第4章
-      446.0, 453.0, 465.0, 475.0, 486.0, 498.0         // まとめ
-    ];
-
-    // ラジオ対談ver（gakumon.m4a）の各章の開始位置（秒）。わかったら入れてください。
-    // 例：[0, 95, 250, 400, 590, 780] 6つすべて入れると、章ボタンでその位置から再生できます。
-    var RADIO_CHAPTER_TIMES = [null, null, null, null, null, null];
+      sonshi: {
+        shortTitle: '孫子',
+        fullTitle: '15分でわかる『孫子』（孫武）',
+        subTitle: '現代のビジネスパーソンが学ぶべき「戦わずして勝つ戦略」の教科書',
+        author: '孫武（そんぶ）',
+        genre: '経営戦略・交渉術 / 古典名著',
+        time: '聴く時間 15分 / 読む時間 3分',
+        radioSrc: null,
+        readSrc: 'sonshi-reading.m4a',
+        chNames: [
+          'はじめに ビジネスは「戦う前」に決まる',
+          '第1章 勝てる戦しか、してはいけない',
+          '第2章 百戦百勝は最高の勝ち方ではない',
+          '第3章 彼を知り己を知れば百戦殆うからず',
+          '第4章 スピードと「勢い」を味方につける',
+          'まとめ 明日から何を変えるか'
+        ],
+        readParaTimes: [
+          0, 8.8, 17.5, 25.0, 34.5, 45.0, 69.0, 89.0,
+          112.0, 121.0, 146.0, 161.0, 188.0,
+          212.0, 223.0, 245.0, 268.0, 294.0,
+          309.0, 321.0, 338.0, 361.0, 389.0,
+          407.0, 416.0, 434.0, 456.0, 476.0,
+          496.0, 504.0, 517.0, 529.0, 542.0, 557.0
+        ],
+        introQuote: '「彼を知り己を知れば百戦殆うからず」',
+        introBody: '——2500年前に書かれた兵法書『孫子』が伝えたかったのは、「ライバルの倒し方」ではなく「そもそも無駄な戦いをせず、圧倒的に有利な状態で勝つ方法」です。世界中のリーダーが愛読する究極のビジネス戦略を15分でわかりやすく解説します。',
+        points: [
+          {
+            chap: '要点 1 ／ 第1章',
+            title: '勝算なき戦いは最初からしない',
+            body: '「勝兵は先ず勝ちて而る後に戦いを求め」。勝つ組織は戦う前に勝てる条件をすべて揃えてから動きます。新規事業もプレゼンも、始まる前のリサーチと準備の段階で勝負の9割は決まっています。',
+            keyword: 'キーワード：先ず勝ちて而る後に戦いを求め'
+          },
+          {
+            chap: '要点 2 ／ 第2章',
+            title: '消耗戦を避け、「戦わずして人の兵を屈する」',
+            body: '100回戦って100回勝つことは最高の勝ち方ではありません。値下げ合戦や泥沼の競争は自軍も消耗します。競合がいない市場をつくる、あるいは提携して味方につけることが長く勝ち続ける鉄則です。',
+            keyword: 'キーワード：戦わずして人の兵を屈する'
+          },
+          {
+            chap: '要点 3 ／ 第3〜4章',
+            title: '相手と自分を知り、60点のスピードで勢いをつくる',
+            body: '「彼（相手・市場）」と「己（自社の強み）」を徹底的に調べ上げ、完璧主義を捨てて圧倒的なスピードで動くこと。正しいタイミングと仕組みに乗れば、小さな力でも大きな成果を生み出せます。',
+            keyword: 'キーワード：彼を知り己を知る ／ 拙速'
+          }
+        ],
+        actions: [
+          '商談や会議の前に、相手の事情と自分の強みを紙に3つずつ書き出す',
+          'ライバルと正面から消耗戦になりそうな仕事は、やり方や土俵を変えられないか考える',
+          '完璧主義を捨て、まずは60点のスピード感で最初の一歩を踏み出す'
+        ],
+        ftHeadTitle: '【MOKUJI 本編】15分でわかる『孫子』（孫武）',
+        ftHeadSub: '〜現代のビジネスパーソンが学ぶべき「戦わずして勝つ戦略」の教科書〜',
+        chapters: [
+          {
+            title: 'はじめに：ビジネスは「戦う前」に勝負が決まっている',
+            paras: [
+              { text: '「彼を知り己を知れば百戦殆うからず」。', quote: true },
+              { text: 'おそらく誰もが一度は聞いたことがある、兵法書『孫子』の最も有名な一節です。' },
+              { text: '今から約2500年前、中国の春秋戦国時代に書かれたこの本は、単なる戦争のマニュアルではありません。ビル・ゲイツや孫正義をはじめ、世界中のトップリーダーたちが愛読する「究極のビジネス戦略書」です。' },
+              { text: '多くの人は、孫子を「どうすればライバルを倒せるか」が書かれた本だと思っています。しかし、実はその逆です。孫子が最も伝えたかったのは、「そもそも無駄な戦いをせず、圧倒的に有利な状態で勝つ方法」なのです。' }
+            ]
+          },
+          {
+            title: '第1章：勝てる戦しか、してはいけない',
+            paras: [
+              { text: '孫子は本の冒頭で、「兵は国の大事なり。死生の地、存亡の道なり。察せざるべからざるなり」と説きます。つまり、戦いは企業の存亡を左右する重大事だからこそ、感情や勢いで始めてはいけないということです。' },
+              { text: 'そして孫子はこう断言します。「勝兵は先ず勝ちて而る後に戦いを求め、敗兵は先ず戦いて而る後に勝ちを求む」。' },
+              { text: '勝つ組織は、戦う前に「勝てる条件」をすべて揃えてから行動を起こします。一方で負ける組織は、準備不足のまま見切り発車でスタートし、やりながら「なんとかなるだろう」と勝ち方を探します。' },
+              { text: '新規事業の立ち上げでも、大事なプレゼンでも、始まる前のリサーチと準備の段階で、すでに勝負の9割は決まっているのです。' }
+            ]
+          },
+          {
+            title: '第2章：百戦百勝は、最高の勝ち方ではない',
+            paras: [
+              { text: 'では、準備を整えたうえでどう戦うべきなのでしょうか。孫子は驚くべきことを言います。「百戦百勝は善の善なる者に非ず。戦わずして人の兵を屈するは、善の善なる者なり」。' },
+              { text: '100回戦って100回勝つことは、実は最高の勝ち方ではありません。戦えば必ず自軍も傷つき、時間もお金も体力も消耗するからです。本当に優秀なリーダーとは、そもそも戦わずに相手を納得させ、味方につけてしまう人のことです。' },
+              { text: '現代のビジネスに置き換えるなら、ライバル企業と泥沼の値下げ合戦をするのではなく、そもそも競合がいない新しい市場を作る、あるいは相手と提携してウィンウィンの関係をつくるということです。' },
+              { text: '消耗戦を避けることこそが、長く勝ち続ける鉄則なのです。' }
+            ]
+          },
+          {
+            title: '第3章：彼を知り己を知れば、百戦殆うからず',
+            paras: [
+              { text: 'では、どうすれば戦わずして勝てるのでしょうか。その鍵が、有名な「彼を知り己を知れば百戦殆うからず」という言葉です。' },
+              { text: 'ここでいう「彼」とは、取引先、上司、競合他社、そして市場のトレンドのこと。「己」とは、自分自身の強み、弱み、使える予算や時間のことです。' },
+              { text: '多くの人は、自分の言いたいことや自社の商品のメリットばかりをアピールして失敗します。しかし孫子は、「相手が本当に求めているものは何か、何に困っているのか」を徹底的に調べ上げ、自分の強みと噛み合わせる重要性を説きました。' },
+              { text: '相手を知り、自分を知る。この2つが揃っていれば、100回戦っても決して大負けすることはないのです。' }
+            ]
+          },
+          {
+            title: '第4章：スピードと「勢い」を味方につける',
+            paras: [
+              { text: '孫子は戦略だけでなく、現場での動き方についても鋭い教えを残しています。それが「兵は拙速を聞くも、未だ巧の久しきを睹ざるなり」という言葉です。' },
+              { text: '完璧を目指して時間をかけすぎるよりも、60点の出来でも圧倒的なスピードで動く方が成果につながるという意味です。市場の変化が激しい現代において、会議ばかりして決断を先延ばしにすることが最大のリスクになります。' },
+              { text: 'さらに孫子は、大きな石を高い山から転がす例えを使い、個人の能力だけでなく、チーム全体の「勢い（仕組みやタイミング）」をつくる重要性を説きました。' },
+              { text: '小さな力でも、正しいタイミングと流れに乗せれば、想像以上の大きな成果を生み出せるのです。' }
+            ]
+          },
+          {
+            title: 'まとめ：明日から何を変えるか',
+            paras: [
+              { text: 'ここまで『孫子』の核心を4つの章で振り返ってきました。最後に、明日からすぐに取り組める3つのアクションをお伝えします。' },
+              { text: '1つ目は、「商談や会議の前に、相手の事情と自分の強みを紙に3つずつ書き出すこと」。' },
+              { text: '2つ目は、「ライバルと正面から消耗戦になりそうな仕事は、やり方や土俵を変えられないか考えること」。' },
+              { text: '3つ目は、「完璧主義を捨て、まずは60点のスピード感で最初の一歩を踏み出すこと」。' },
+              { text: '「戦わずして人の兵を屈するは、善の善なる者なり」。今日の小さな準備と戦略の選択が、あなたの仕事を劇的にラクにし、確実な成果へと導きます。ぜひ明日の仕事から、孫子の知恵を使ってみてください。' }
+            ]
+          }
+        ]
+      }
+    };
 
     var audios = { radio: document.getElementById('radio-audio'), read: document.getElementById('reading-audio') };
     var errors = { radio: false, read: false };
     var players = Array.prototype.slice.call(document.querySelectorAll('.mplayer'));
-    var paras = Array.prototype.slice.call(document.querySelectorAll('#fulltext .rd'));
-    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[data-ch]'));
-    var state = { mode: 'radio', rate: 1, pid: 'hero', para: -1 };
+    var state = { bookKey: 'gakumon', mode: 'radio', rate: 1, pid: 'hero', para: -1 };
+    var paras = [];
+    var tocLinks = [];
+    var chapterStart = [];
     var dragging = false;
 
-    // 章ごとの最初の段落（見出し）
-    var chapterStart = CH_NAMES.map(function (_, ch) {
-      for (var i = 0; i < paras.length; i++) {
-        if (paras[i].tagName === 'H4' && +paras[i].dataset.ch === ch) return i;
-      }
-      return 0;
-    });
-
+    function curBook() { return BOOKS[state.bookKey]; }
     function cur() { return audios[state.mode]; }
 
     function track(action, extra) {
-      var o = { event: 'player_action', player_action: action, player_mode: state.mode, player_id: state.pid, playback_rate: state.rate };
+      var o = { event: 'player_action', book_id: state.bookKey, player_action: action, player_mode: state.mode, player_id: state.pid, playback_rate: state.rate };
       if (extra) for (var k in extra) o[k] = extra[k];
       window.dataLayer.push(o);
     }
@@ -668,15 +796,150 @@ footer{border-top:1px solid var(--line-2)}
       return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
     }
 
-    function radioTimesReady() {
-      return RADIO_CHAPTER_TIMES.every(function (t) { return t != null; });
+    function esc(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // 朗読verの再生位置から、いま読んでいる段落を求める
+    // 本のコンテンツ（ダイジェスト・目次・全文テキスト・プレイヤー章リスト）を描画
+    function renderBookContent() {
+      var b = curBook();
+
+      // 本選択ボタンの状態更新
+      document.querySelectorAll('.js-book-btn').forEach(function (btn) {
+        btn.setAttribute('aria-selected', btn.dataset.book === state.bookKey ? 'true' : 'false');
+      });
+
+      // プレイヤーのタイトル・メタ情報
+      document.querySelectorAll('.js-p-title').forEach(function (el) {
+        el.textContent = el.closest('[data-pid="hero"]') ? b.shortTitle : b.fullTitle;
+      });
+      document.querySelectorAll('.js-p-meta').forEach(function (el) {
+        if (el.closest('[data-pid="hero"]')) {
+          el.textContent = b.author + ' ・ 全6章';
+        } else {
+          el.textContent = b.radioSrc ? 'ラジオ対談で聴く、または全文テキストと一緒に朗読で聴く' : '全文テキストと一緒に高音質な朗読で聴く';
+        }
+      });
+
+      // 見出し・メタタグ
+      document.getElementById('js-book-heading').innerHTML = esc(b.fullTitle) + '<small>' + esc(b.subTitle) + '</small>';
+      document.getElementById('js-book-meta').innerHTML =
+        '<li><b>著者</b> ' + esc(b.author) + '</li>' +
+        '<li><b>ジャンル</b> ' + esc(b.genre) + '</li>' +
+        '<li><b>所要時間</b> ' + esc(b.time) + '</li>';
+
+      // 目次（サイドバー＆ヒーロープレイヤー）
+      var tocHtml = '';
+      var heroChapHtml = '';
+      b.chNames.forEach(function (name, idx) {
+        tocHtml += '<li><a href="#ch-' + idx + '" data-ch="' + idx + '">' + esc(name) + '</a></li>';
+        heroChapHtml += '<li><button type="button" class="chap-btn" data-ch="' + idx + '">' + esc(name) + '</button></li>';
+      });
+      document.getElementById('js-toc-list').innerHTML = tocHtml;
+      document.querySelectorAll('.js-hero-chapters').forEach(function (ul) {
+        ul.innerHTML = heroChapHtml;
+      });
+
+      // 3分ダイジェスト
+      var digestHtml =
+        '<div class="card intro"><p class="quote">' + esc(b.introQuote) + '</p><p>' + esc(b.introBody) + '</p></div>';
+      b.points.forEach(function (pt, idx) {
+        digestHtml +=
+          '<div class="card point">' +
+          '<p class="pnum" aria-hidden="true">' + (idx + 1) + '</p>' +
+          '<p class="chap">' + esc(pt.chap) + '</p>' +
+          '<h3>' + esc(pt.title) + '</h3>' +
+          '<div><p class="body">' + esc(pt.body) + '</p><span class="keyword">' + esc(pt.keyword) + '</span></div>' +
+          '</div>';
+      });
+      digestHtml +=
+        '<div class="card next"><p class="chap">まとめ</p><h3>明日から何を変えるか</h3><ul>' +
+        b.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') +
+        '</ul></div>';
+      document.getElementById('js-digest-container').innerHTML = digestHtml;
+
+      // 全文テキスト
+      var ftHtml =
+        '<p class="ft-title rd" data-ch="0" style="margin-top:18px">' + esc(b.ftHeadTitle) + '</p>' +
+        '<p class="ft-sub rd" data-ch="0">' + esc(b.ftHeadSub) + '</p>' +
+        '<p class="ft-note">朗読verで再生すると、読んでいる段落がハイライトされます。各章の「この章から朗読」から、その章の頭から聴けます。</p>';
+
+      b.chapters.forEach(function (ch, idx) {
+        ftHtml +=
+          '<section id="ch-' + idx + '" class="chapter" data-ch="' + idx + '">' +
+          '<div class="ch-head"><h4 class="rd" data-ch="' + idx + '">' + esc(ch.title) + '</h4>' +
+          '<button type="button" class="ch-play" data-ch="' + idx + '">▶ この章から朗読</button></div>';
+        ch.paras.forEach(function (p) {
+          ftHtml += '<p class="rd' + (p.quote ? ' ft-quote' : '') + '" data-ch="' + idx + '">' + esc(p.text) + '</p>';
+        });
+        ftHtml += '</section>';
+      });
+      document.getElementById('js-fulltext-container').innerHTML = ftHtml;
+
+      // DOM再取得とイベント再設定
+      paras = Array.prototype.slice.call(document.querySelectorAll('#fulltext .rd'));
+      tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[data-ch]'));
+      chapterStart = b.chNames.map(function (_, ch) {
+        for (var i = 0; i < paras.length; i++) {
+          if (paras[i].tagName === 'H4' && +paras[i].dataset.ch === ch) return i;
+        }
+        return 0;
+      });
+
+      document.querySelectorAll('.chap-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.closest('.mplayer');
+          if (p) state.pid = p.dataset.pid;
+          var ch = +btn.dataset.ch;
+          if (state.mode !== 'read') setMode('read');
+          playFrom(curBook().readParaTimes[chapterStart[ch]]);
+          track('chapter_jump', { chapter: curBook().chNames[ch] });
+        });
+      });
+
+      document.querySelectorAll('.ch-play').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.pid = 'book';
+          if (state.mode !== 'read') setMode('read');
+          var ch = +btn.dataset.ch;
+          playFrom(curBook().readParaTimes[chapterStart[ch]]);
+          track('chapter_jump', { chapter: curBook().chNames[ch] });
+        });
+      });
+    }
+
+    function switchBook(bookKey) {
+      if (bookKey === state.bookKey) return;
+      audios.radio.pause();
+      audios.read.pause();
+      audios.radio.currentTime = 0;
+      audios.read.currentTime = 0;
+      state.bookKey = bookKey;
+      state.para = -1;
+      errors.radio = false;
+      errors.read = false;
+
+      var b = curBook();
+      if (b.radioSrc) {
+        audios.radio.src = b.radioSrc;
+        audios.radio.load();
+      } else {
+        audios.radio.removeAttribute('src');
+        state.mode = 'read';
+      }
+      audios.read.src = b.readSrc;
+      audios.read.load();
+
+      renderBookContent();
+      render();
+      track('book_switch');
+    }
+
     function paraAt(t) {
+      var times = curBook().readParaTimes;
       var idx = 0;
-      for (var i = 0; i < READ_PARA_TIMES.length && i < paras.length; i++) {
-        if (t + 0.05 >= READ_PARA_TIMES[i]) idx = i;
+      for (var i = 0; i < times.length && i < paras.length; i++) {
+        if (t + 0.05 >= times[i]) idx = i;
       }
       return idx;
     }
@@ -684,27 +947,23 @@ footer{border-top:1px solid var(--line-2)}
     function currentChapter() {
       var a = cur();
       if (a.paused && a.currentTime === 0) return -1;
-      if (state.mode === 'read') return +paras[paraAt(a.currentTime)].dataset.ch;
-      if (!radioTimesReady()) return -1;
-      var c = 0;
-      for (var j = 0; j < RADIO_CHAPTER_TIMES.length; j++) if (a.currentTime >= RADIO_CHAPTER_TIMES[j]) c = j;
-      return c;
+      if (state.mode === 'read' && paras.length) return +paras[paraAt(a.currentTime)].dataset.ch;
+      return -1;
     }
 
-    // ----- 全文テキストのハイライト -----
     function syncHighlight() {
       var a = audios.read;
       var i = (state.mode === 'read' && !(a.paused && a.currentTime === 0)) ? paraAt(a.currentTime) : -1;
       if (i === state.para) return;
       state.para = i;
       paras.forEach(function (p, j) { p.classList.toggle('reading', j === i); });
-      if (i >= 0 && state.pid === 'book' && !a.paused) {
+      if (i >= 0 && state.pid === 'book' && !a.paused && paras[i]) {
         paras[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
-    // ----- 画面の更新（2つのプレイヤーを同じ状態に揃える） -----
     function render() {
+      var b = curBook();
       var a = cur();
       var ch = currentChapter();
       var err = errors[state.mode];
@@ -713,6 +972,8 @@ footer{border-top:1px solid var(--line-2)}
 
       players.forEach(function (p) {
         p.querySelectorAll('.tab').forEach(function (t) {
+          var isRadio = t.dataset.mode === 'radio';
+          t.disabled = isRadio && !b.radioSrc;
           t.setAttribute('aria-selected', t.dataset.mode === state.mode ? 'true' : 'false');
         });
         var play = p.querySelector('.p-play');
@@ -729,27 +990,27 @@ footer{border-top:1px solid var(--line-2)}
 
         if (err) msg = '音声を読み込めませんでした。時間をおいて再度お試しください。';
         else if (state.mode === 'radio') {
-          msg = playing ? '🎧 再生中' + (ch >= 0 ? '：' + CH_NAMES[ch] : '：ラジオ対談ver') : '対談形式で、本の要点をわかりやすく解説します。';
+          msg = playing ? '🎧 再生中：ラジオ対談ver' : '対談形式で、本の要点をわかりやすく解説します。';
         } else {
-          msg = playing ? '📖 朗読中：' + CH_NAMES[ch] : '本編の全文を朗読します。読んでいる段落は全文テキストでハイライトされます。';
+          msg = playing ? '📖 朗読中：' + (ch >= 0 ? b.chNames[ch] : b.shortTitle) : '本編の全文を朗読します。読んでいる段落は全文テキストでハイライトされます。';
         }
         p.querySelector('.p-status').textContent = msg;
         play.textContent = playing ? '❚❚ 一時停止' : '▶ 再生';
         play.setAttribute('aria-label', playing ? '一時停止' : '再生');
 
-        p.querySelectorAll('.p-speeds button').forEach(function (b) {
-          b.classList.toggle('on', +b.dataset.rate === state.rate);
+        p.querySelectorAll('.p-speeds button').forEach(function (btn) {
+          btn.classList.toggle('on', +btn.dataset.rate === state.rate);
         });
-        p.querySelectorAll('.chap-btn').forEach(function (b) {
-          b.classList.toggle('now', +b.dataset.ch === ch);
+        p.querySelectorAll('.chap-btn').forEach(function (btn) {
+          btn.classList.toggle('now', +btn.dataset.ch === ch);
         });
       });
+
       tocLinks.forEach(function (l) {
         l.classList.toggle('active', state.mode === 'read' && +l.dataset.ch === ch);
       });
     }
 
-    // ----- 音声イベント -----
     Object.keys(audios).forEach(function (m) {
       var a = audios[m];
       ['play', 'pause', 'timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(function (ev) {
@@ -761,7 +1022,11 @@ footer{border-top:1px solid var(--line-2)}
         track('complete');
         render();
       });
-      a.addEventListener('error', function () { errors[m] = true; render(); });
+      a.addEventListener('error', function () {
+        if (m === 'radio' && !curBook().radioSrc) return;
+        errors[m] = true;
+        render();
+      });
     });
 
     function play() {
@@ -779,6 +1044,7 @@ footer{border-top:1px solid var(--line-2)}
 
     function setMode(m) {
       if (m === state.mode) return;
+      if (m === 'radio' && !curBook().radioSrc) return;
       audios.radio.pause();
       audios.read.pause();
       state.mode = m;
@@ -786,7 +1052,13 @@ footer{border-top:1px solid var(--line-2)}
       track('mode_switch');
     }
 
-    // ----- 操作 -----
+    // 本選択ボタンのイベント
+    document.querySelectorAll('.js-book-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchBook(btn.dataset.book);
+      });
+    });
+
     players.forEach(function (p) {
       var pid = p.dataset.pid;
       function own() { state.pid = pid; }
@@ -831,34 +1103,9 @@ footer{border-top:1px solid var(--line-2)}
           track('rate_change');
         });
       });
-
-      p.querySelectorAll('.chap-btn').forEach(function (b) {
-        b.addEventListener('click', function () {
-          own();
-          var ch = +b.dataset.ch;
-          if (state.mode === 'read') {
-            playFrom(READ_PARA_TIMES[chapterStart[ch]]);
-          } else if (radioTimesReady()) {
-            playFrom(RADIO_CHAPTER_TIMES[ch]);
-          } else {
-            document.getElementById('ch-' + ch).scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-          track('chapter_jump', { chapter: CH_NAMES[ch] });
-        });
-      });
     });
 
-    // 全文テキストの「この章から朗読」
-    document.querySelectorAll('.ch-play').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.pid = 'book';
-        if (state.mode !== 'read') setMode('read');
-        var ch = +b.dataset.ch;
-        playFrom(READ_PARA_TIMES[chapterStart[ch]]);
-        track('chapter_jump', { chapter: CH_NAMES[ch] });
-      });
-    });
-
+    renderBookContent();
     render();
   })();
 </script>
