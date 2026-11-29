@@ -82,4 +82,789 @@ nav a:not(.btn){color:var(--ink);text-decoration:none}
 .p-time{font-size:13px;color:var(--green-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
 .p-speeds{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--green-soft)}
 .p-speeds span{margin-right:4px}
-.p-speeds button{border:1px solid var(--green-soft);background:transparent;color:#fff;border-radius:999px;padding:3px 12px;font-size:1
+.p-speeds button{border:1px solid var(--green-soft);background:transparent;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.p-speeds button.on{background:#fff;color:var(--ink);border-color:#fff}
+.player button:disabled{opacity:.45;cursor:not-allowed}
+.chapters{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.chap-btn{width:100%;display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border:0;border-radius:12px;background:var(--green-2);color:#fff;font-size:14px;text-align:left;line-height:1.5;cursor:pointer}
+.chap-btn:hover{background:#336B59}
+.chap-btn.now{background:var(--accent);color:var(--ink);font-weight:700}
+.player-link{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.player-link:hover{color:var(--ink);background:#F6F5F0}
+
+/* features */
+.features{margin-top:48px;display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.features h3{margin-top:18px;font-weight:700;font-size:22px}
+
+/* book（今週の1冊） */
+.book-head .h2 small{display:block;margin-top:6px;font-size:clamp(17px,1.8vw,21px);font-weight:700;color:var(--ink-2)}
+.book-meta{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.book-meta li{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px}
+.book-meta b{color:var(--green)}
+.book-layout{margin-top:44px;display:grid;gap:28px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+.toc{position:sticky;top:24px;background:var(--green);color:#fff;border-radius:24px;padding:26px}
+.toc p{margin:0;font-size:13px;letter-spacing:.1em;color:var(--green-soft)}
+.toc ol{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.toc a{display:block;padding:10px 12px;border-radius:10px;color:#fff;text-decoration:none;font-size:14px;line-height:1.5}
+.toc a:hover{background:var(--green-2);color:#fff}
+.toc a.active{background:var(--accent);color:var(--ink);font-weight:700}
+.toc .total{margin-top:14px;padding-top:14px;border-top:1px solid var(--green-2);font-size:13px;color:var(--green-soft);letter-spacing:0}
+.book-body{display:flex;flex-direction:column;gap:20px;min-width:0}
+.book-body .card{scroll-margin-top:24px}
+.block-label{margin:12px 0 0;font-family:var(--display);font-weight:900;font-size:22px}
+.block-label:first-child{margin-top:0}
+.block-label small{margin-left:8px;font-family:'IBM Plex Sans JP',sans-serif;font-size:14px;font-weight:500;color:var(--muted)}
+.intro{font-size:17px}
+.intro .quote{margin:0 0 14px;padding-left:16px;border-left:4px solid var(--accent);font-family:var(--display);font-weight:700;font-size:20px;line-height:1.6}
+.intro p{margin:0}
+.point{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px}
+.point .pnum{grid-row:span 3;margin:0;font-family:var(--display);font-weight:900;font-size:44px;line-height:1;color:var(--accent)}
+.point .chap{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--green)}
+.point h3{font-weight:700;font-size:22px;line-height:1.45}
+.point p.body{margin:8px 0 0;color:var(--ink-2)}
+.keyword{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:8px;background:var(--green-soft);color:var(--green);font-size:14px;font-weight:700}
+.next{background:var(--ink);color:#fff}
+.next .chap{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.next h3{margin-top:4px;font-weight:700;font-size:22px}
+.next ul{margin:14px 0 0;padding-left:20px;color:#DCDEE4}
+.next li+li{margin-top:6px}
+.listen .player{max-width:none}
+
+/* 全文テキスト */
+.fulltext{background:#fff;border-radius:24px;padding:36px clamp(20px,4vw,44px)}
+.ft-title{margin:0;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.5}
+.ft-sub{margin:4px 0 0;color:var(--ink-2);font-weight:700}
+.ft-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.chapter{margin-top:32px;padding-top:28px;border-top:1px solid var(--line-2);scroll-margin-top:24px}
+.ch-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+.ch-head h4{font-weight:700;font-size:21px;line-height:1.5}
+.ch-play{flex-shrink:0;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.ch-play:hover{background:var(--green-soft)}
+.chapter p{margin:14px 0 0}
+.ft-quote{font-family:var(--display);font-weight:700;font-size:19px;padding-left:14px;border-left:4px solid var(--accent)}
+.rd{border-radius:8px;transition:background-color .25s,box-shadow .25s;scroll-margin-top:120px}
+.rd.reading{background:var(--hl);box-shadow:0 0 0 8px var(--hl)}
+.book-cta{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.book-cta p{margin:0;font-size:14px;color:var(--muted)}
+
+/* how */
+.how{background:var(--ink);color:#fff}
+.how .eyebrow{color:var(--accent)}
+.steps{margin:48px 0 0;padding:0;list-style:none;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{border-top:2px solid #fff;padding-top:24px}
+.steps .num{margin:0;font-family:var(--display);font-weight:900;font-size:44px;line-height:1;color:var(--accent)}
+.steps .t{margin:16px 0 0;font-weight:700;font-size:20px}
+.steps .d{margin:8px 0 0;color:#C9CCD4}
+
+/* pricing */
+.plans{margin-top:48px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.plan{border:1.5px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;background:#fff}
+.plan.pop{border:2px solid var(--green)}
+.plan-name{margin:0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.badge{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--green);color:#fff}
+.price{margin:0;font-family:var(--display);font-weight:900;font-size:40px;line-height:1}
+.price small{font-size:16px;font-weight:500}
+.plan ul{margin:0;padding-left:20px;color:var(--ink-2);flex-grow:1}
+.plan .btn{min-height:48px;font-size:16px}
+
+/* use cases / faq */
+.voice-note{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--green)}
+.faq{max-width:860px}
+dl{margin:40px 0 0}
+dl > div{padding:22px 0;border-top:1px solid var(--line)}
+dl > div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:700;font-size:18px}
+dd{margin:8px 0 0;color:var(--ink-2)}
+
+/* cta */
+.cta{padding:0 0 96px}
+.cta-box{background:var(--green);border-radius:32px;padding:64px 32px;color:#fff;text-align:center}
+.cta-box h2{font-weight:900;font-size:clamp(26px,3.4vw,40px);line-height:1.4}
+.cta-box p{margin:14px auto 0;max-width:520px;color:#DCE8E2}
+#signup-form{margin:32px auto 0;max-width:520px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#signup-form input{flex:1 1 260px;min-height:52px;padding:0 20px;border-radius:999px;border:none;font-size:16px;font-family:inherit;color:var(--ink)}
+#signup-form button{min-height:52px;font-size:16px;border:none}
+.cta-box .test-note{margin-top:18px;font-size:13px;line-height:1.7;color:#CFE0D8;max-width:560px}
+.cta-box .plan-note{display:none;margin-top:12px;font-size:14px;font-weight:700;color:var(--accent)}
+.thanks{display:none;margin-top:24px !important;font-weight:700;color:#fff !important}
+
+footer{border-top:1px solid var(--line-2)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:32px;padding-bottom:32px;font-size:13px;color:var(--muted)}
+.foot b{font-family:var(--display);font-weight:900;letter-spacing:.08em;color:var(--ink)}
+
+@media (max-width:820px){
+  .book-layout{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static}
+}
+@media (max-width:520px){
+  .point{grid-template-columns:minmax(0,1fr)}
+  .point .pnum{grid-row:auto;font-size:36px}
+  .player{padding:22px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TN5C5GR8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- 本編の音声（リポジトリ直下）：ラジオ対談ver ／ 朗読ver -->
+<audio id="radio-audio" src="gakumon.m4a" preload="metadata"></audio>
+<audio id="reading-audio" src="gakumon-reading.m4a" preload="metadata"></audio>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#1B1F2A" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="22" height="22" rx="4"/><path d="M9 11h12M9 15h9M9 19h12"/></svg>
+      <span>MOKUJI</span>
+    </a>
+    <nav aria-label="メインメニュー">
+      <a href="#features">特長</a>
+      <a href="#book" data-cta="nav_book">今週の1冊</a>
+      <a href="#how">使い方</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">よくある質問</a>
+      <a class="btn btn-dark" href="#cta" data-cta="header_trial" data-plan="standard">14日間無料で試す</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+  <div class="hero-copy">
+    <p class="pill">忙しい20〜30代ビジネスパーソンへ</p>
+    <h1>ビジネス書は、<br>目次から読めばいい。</h1>
+    <p class="lead">MOKUJIは、話題のビジネス書や名著を「目次」単位で要約し、1冊15分の音声で届ける読書サブスクです。通勤中に、要点だけを。気になった章だけを深く。</p>
+    <div class="actions">
+      <a class="btn btn-accent" href="#cta" data-cta="hero_trial" data-plan="standard">14日間無料で試す</a>
+      <a class="btn btn-outline" href="#book" data-cta="hero_book">無料公開中の1冊を読む</a>
+    </div>
+    <p class="note">無料期間中に解約すれば料金はかかりません</p>
+  </div>
+
+  <div class="player-wrap">
+    <!-- プレイヤー①（ヒーロー） -->
+    <div class="player mplayer" data-pid="hero">
+      <p class="label">いま聴ける本</p>
+      <p class="title">学問のすゝめ</p>
+      <p class="meta">福澤諭吉 ・ 全6章</p>
+      <div class="mode-tabs" role="tablist" aria-label="再生モード">
+        <button type="button" class="tab" role="tab" data-mode="radio" aria-selected="true">🎧 ラジオ対談ver</button>
+        <button type="button" class="tab" role="tab" data-mode="read" aria-selected="false">📖 朗読ver（テキスト連動）</button>
+      </div>
+      <p class="p-status" aria-live="polite"></p>
+      <div class="p-row">
+        <button type="button" class="p-play">▶ 再生</button>
+        <button type="button" class="p-stop">■ 停止</button>
+      </div>
+      <div class="p-row">
+        <input type="range" class="p-seek" min="0" max="0" step="0.1" value="0" aria-label="再生位置">
+        <span class="p-time">0:00 / --:--</span>
+      </div>
+      <div class="p-speeds" role="group" aria-label="再生速度">
+        <span>再生速度</span>
+        <button type="button" data-rate="1" class="on">1.0x</button>
+        <button type="button" data-rate="1.25">1.25x</button>
+        <button type="button" data-rate="1.5">1.5x</button>
+      </div>
+      <ol class="chapters">
+        <li><button type="button" class="chap-btn" data-ch="0">はじめに 有名な一文の「続き」</button></li>
+        <li><button type="button" class="chap-btn" data-ch="1">第1章 天は人の上に人を造らず</button></li>
+        <li><button type="button" class="chap-btn" data-ch="2">第2章 学ぶ人と学ばない人の差</button></li>
+        <li><button type="button" class="chap-btn" data-ch="3">第3章 一身独立して一国独立す</button></li>
+        <li><button type="button" class="chap-btn" data-ch="4">第4章 実学のすすめ</button></li>
+        <li><button type="button" class="chap-btn" data-ch="5">まとめ 明日から何を変えるか</button></li>
+      </ol>
+      <a class="player-link" href="#fulltext" data-cta="hero_player_fulltext"><span>本編の全文テキストを読む</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <p class="eyebrow">PROBLEM</p>
+    <h2 class="h2">こんな「積読」、ありませんか？</h2>
+    <div class="grid">
+      <div class="card"><p class="card-title">買ったまま、読めていない</p><p class="sub">話題の本を買っても、まとまった時間が取れずに本棚に積まれていく。</p></div>
+      <div class="card"><p class="card-title">読んでも、すぐ忘れる</p><p class="sub">最後まで読み切っても、何が大事だったのか翌週には思い出せない。</p></div>
+      <div class="card"><p class="card-title">どれを読むべきかわからない</p><p class="sub">新刊が多すぎて、自分の仕事に役立つ1冊を選べない。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="wrap">
+    <p class="eyebrow">FEATURES</p>
+    <h2 class="h2">MOKUJIが選ばれる3つの理由</h2>
+    <div class="features">
+      <div>
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1F4D3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="6" width="30" height="32" rx="4"/><path d="M13 15h18M13 22h12M13 29h16"/></svg>
+        <h3>01 目次単位で、つまみ聴き</h3>
+        <p class="sub">1章あたり約2〜3分。全体を聴かなくても、今の自分に必要な章だけを選んで聴けます。</p>
+      </div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1F4D3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 26v-4a14 14 0 0 1 28 0v4"/><rect x="6" y="26" width="8" height="11" rx="3"/><rect x="30" y="26" width="8" height="11" rx="3"/></svg>
+        <h3>02 1冊15分の音声要約</h3>
+        <p class="sub">通勤、移動、家事の時間がそのまま読書時間に。倍速再生とオフライン再生にも対応。</p>
+      </div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1F4D3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6l4.5 9.5L37 17l-7.5 7 2 10.5L22 29.5 12.5 34.5l2-10.5L7 17l10.5-1.5z"/></svg>
+        <h3>03 職種別のおすすめ</h3>
+        <p class="sub">営業・企画・マネージャーなど職種と悩みに合わせて、毎週3冊を厳選してお届けします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 今週の1冊：学問のすゝめ ===== -->
+<section id="book" class="section sand">
+  <div class="wrap">
+    <div class="book-head">
+      <p class="eyebrow">FREE SAMPLE｜今週の1冊</p>
+      <h2 class="h2">15分でわかる『学問のすゝめ』（福澤諭吉）<small>現代のビジネスパーソンが学ぶべき「自立」の教科書</small></h2>
+    </div>
+    <ul class="book-meta">
+      <li><b>著者</b> 福澤諭吉</li>
+      <li><b>ジャンル</b> キャリア・仕事術 / 古典名著</li>
+      <li><b>所要時間</b> 聴く時間 15分 / 読む時間 3分</li>
+    </ul>
+
+    <div class="book-layout">
+      <aside class="toc" aria-label="この本の目次">
+        <p>MOKUJI ── この本の目次</p>
+        <ol>
+          <li><a href="#ch-0" data-ch="0" data-cta="toc_intro">はじめに 有名な一文の「続き」</a></li>
+          <li><a href="#ch-1" data-ch="1" data-cta="toc_ch1">第1章 天は人の上に人を造らず</a></li>
+          <li><a href="#ch-2" data-ch="2" data-cta="toc_ch2">第2章 学ぶ人と学ばない人の差</a></li>
+          <li><a href="#ch-3" data-ch="3" data-cta="toc_ch3">第3章 一身独立して一国独立す</a></li>
+          <li><a href="#ch-4" data-ch="4" data-cta="toc_ch4">第4章 実学のすすめ</a></li>
+          <li><a href="#ch-5" data-ch="5" data-cta="toc_summary">まとめ 明日から何を変えるか</a></li>
+        </ol>
+        <p class="total">全6章。目次をタップすると本編の該当章へ移動します。朗読verでは、再生中の章がここに表示されます。</p>
+      </aside>
+
+      <article class="book-body">
+        <!-- 3分ダイジェスト -->
+        <h3 class="block-label">⏱ 3分ダイジェスト<small>3つの要点</small></h3>
+
+        <div id="book-intro" class="card intro">
+          <p class="quote">「天は人の上に人を造らず、人の下に人を造らず」</p>
+          <p>——あまりにも有名なこの一文には、実は「でも、学んだ人と学ばない人の間には圧倒的な差がつく」という厳しい続きがあります。明治時代に書かれたベストセラー『学問のすゝめ』から、変化の激しい現代を生き抜くビジネスパーソンに必要な「自立と学びの本質」を15分でわかりやすく解説します。</p>
+        </div>
+
+        <div id="point-1" class="card point">
+          <p class="pnum" aria-hidden="true">1</p>
+          <p class="chap">要点 1 ／ 第1〜2章</p>
+          <h3>「天は人の上に人を造らず」の本当の意味</h3>
+          <div>
+            <p class="body">生まれつき賢い人・愚かな人の差はないが、学問をしたかしないかで豊かな人と貧しい人の差が生まれる。現代のビジネスにおける「入社時は同じスタートラインだが、日々の学びを続けるかで市場価値に大きな差がつく」という事実と同じです。</p>
+            <span class="keyword">キーワード：学ぶか、学ばないか</span>
+          </div>
+        </div>
+
+        <div id="point-2" class="card point">
+          <p class="pnum" aria-hidden="true">2</p>
+          <p class="chap">要点 2 ／ 第3章</p>
+          <h3>会社や組織に依存しない「独立自尊」の働き方</h3>
+          <div>
+            <p class="body">「一身独立して一国独立す」。誰かや組織に頼りきりの状態から抜け出し、自分の頭で考え、自分の力で稼ぎ、自分の責任で判断すること。終身雇用が当たり前ではなくなった現代において、「どこでも通用する個人の力」をつけることは福澤諭吉が説いた自立そのものです。</p>
+            <span class="keyword">キーワード：一身独立して一国独立す</span>
+          </div>
+        </div>
+
+        <div id="point-3" class="card point">
+          <p class="pnum" aria-hidden="true">3</p>
+          <p class="chap">要点 3 ／ 第4章</p>
+          <h3>明日から使える「実学（じつがく）」のすすめ</h3>
+          <div>
+            <p class="body">机上の空論を覚えるだけの勉強ではなく、日常の仕事や生活ですぐに役立つ生きた知識＝「実学」を重視しました。「今の仕事にどう活かせるか？」「明日から何を変えるか？」という視点で学ぶことが本当の意味での学問です。</p>
+            <span class="keyword">キーワード：実学</span>
+          </div>
+        </div>
+
+        <div class="card next">
+          <p class="chap">まとめ</p>
+          <h3>明日から何を変えるか</h3>
+          <ul>
+            <li>今週、自分の市場価値を上げるために学ぶテーマを1つ決める</li>
+            <li>会社の看板がなくても通用する自分の強みは何か、書き出してみる</li>
+            <li>読んだ・聴いた内容は「明日の仕事でどう使うか」まで1行でメモする</li>
+          </ul>
+        </div>
+
+        <!-- 本編を聴く・読む -->
+        <h3 id="listen" class="block-label">🎧 本編を聴く・読む<small>ラジオ対談ver ／ 朗読ver</small></h3>
+        <div class="listen">
+          <!-- プレイヤー②（今週の1冊） -->
+          <div class="player mplayer" data-pid="book">
+            <p class="label">本編</p>
+            <p class="title">15分でわかる『学問のすゝめ』</p>
+            <p class="meta">ラジオ対談で聴く、または全文テキストと一緒に朗読で聴く</p>
+            <div class="mode-tabs" role="tablist" aria-label="再生モード">
+              <button type="button" class="tab" role="tab" data-mode="radio" aria-selected="true">🎧 ラジオ対談ver</button>
+              <button type="button" class="tab" role="tab" data-mode="read" aria-selected="false">📖 朗読ver（テキスト連動）</button>
+            </div>
+            <p class="p-status" aria-live="polite"></p>
+            <div class="p-row">
+              <button type="button" class="p-play">▶ 再生</button>
+              <button type="button" class="p-stop">■ 停止</button>
+            </div>
+            <div class="p-row">
+              <input type="range" class="p-seek" min="0" max="0" step="0.1" value="0" aria-label="再生位置">
+              <span class="p-time">0:00 / --:--</span>
+            </div>
+            <div class="p-speeds" role="group" aria-label="再生速度">
+              <span>再生速度</span>
+              <button type="button" data-rate="1" class="on">1.0x</button>
+              <button type="button" data-rate="1.25">1.25x</button>
+              <button type="button" data-rate="1.5">1.5x</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本編の全文テキスト（朗読verはここを1段落ずつ読み上げる） -->
+        <div id="fulltext" class="fulltext">
+          <h3 class="block-label">📖 本編の全文テキスト<small>全6章・目次連動</small></h3>
+          <p class="ft-title rd" data-ch="0" style="margin-top:18px">【MOKUJI 本編】15分でわかる『学問のすゝめ』（福澤諭吉）</p>
+          <p class="ft-sub rd" data-ch="0">〜現代のビジネスパーソンが学ぶべき「自立」の教科書〜</p>
+          <p class="ft-note">朗読verで再生すると、読んでいる段落がハイライトされます。各章の「この章から朗読」から、その章の頭から聴けます。</p>
+
+          <section id="ch-0" class="chapter" data-ch="0">
+            <div class="ch-head"><h4 class="rd" data-ch="0">はじめに：有名な一文の「続き」を知っていますか？</h4><button type="button" class="ch-play" data-ch="0">▶ この章から朗読</button></div>
+            <p class="rd ft-quote" data-ch="0">「天は人の上に人を造らず、人の下に人を造らず」</p>
+            <p class="rd" data-ch="0">おそらく誰もが一度は聞いたことがある、福澤諭吉『学問のすゝめ』の冒頭の一節です。</p>
+            <p class="rd" data-ch="0">多くの人はこの言葉を「人間はみんな平等である」という意味だけで覚えています。しかし、実はこの直後に、私たちの背筋が凍るような厳しい続きが書かれていることをご存知でしょうか。</p>
+            <p class="rd" data-ch="0">福澤諭吉はこう続けました。「……と言えり。されども今、広くこの人間世界を見渡すに、賢き人あり、愚かなる人あり、貧しきもあり、富めるもあり、貴人もあり、下人もありて、その有様雲と泥との相違あるに似たるは何ぞや」。</p>
+            <p class="rd" data-ch="0">つまり、「天はみんなを平等に造ったはずなのに、現実の世界を見渡すと、賢い人と愚かな人、豊かな人と貧しい人、雲と泥ほどの圧倒的な差がついている。それは一体なぜなのか？」と問いかけているのです。</p>
+          </section>
+
+          <section id="ch-1" class="chapter" data-ch="1">
+            <div class="ch-head"><h4 class="rd" data-ch="1">第1章：天は人の上に人を造らず</h4><button type="button" class="ch-play" data-ch="1">▶ この章から朗読</button></div>
+            <p class="rd" data-ch="1">なぜ雲と泥ほどの差がつくのか。福澤諭吉の答えはたった一つ、「学問をしたか、しなかったか」です。</p>
+            <p class="rd" data-ch="1">生まれつき頭が良いとか、家柄が良いとかいった違いではありません。ただ「学んだか、学ばなかったか」という後天的な行動の差だけが、人生の豊かさや自由度を決定づけると断言しています。</p>
+            <p class="rd" data-ch="1">これは現代のビジネスパーソンにもまったく同じことが言えます。新卒で入社した瞬間は、同期みんながほぼ同じスタートラインに立っています。しかし、3年後、5年後、10年後には、市場価値にも年収にも、仕事の選択肢にも大きな差が生まれます。その分かれ道は、日々の仕事の中で「学び続けているか、現状に甘んじて学びを止めているか」の積み重ねなのです。</p>
+          </section>
+
+          <section id="ch-2" class="chapter" data-ch="2">
+            <div class="ch-head"><h4 class="rd" data-ch="2">第2章：学ぶ人と学ばない人の差</h4><button type="button" class="ch-play" data-ch="2">▶ この章から朗読</button></div>
+            <p class="rd" data-ch="2">では、学ばない人はどうなってしまうのでしょうか。福澤諭吉は「人学ばざれば智なし、智なき者は愚人なり」と厳しく指摘します。ここでいう「愚人」とは、単に知識がない人のことではありません。「自分の頭で考えず、誰かの意見や世間の空気に流されてしまう人」のことです。</p>
+            <p class="rd" data-ch="2">たとえば、会社の方針が急に変わったとき、あるいはAIの進化によって今までのやり方が通用しなくなったとき、学びを止めている人は文句を言うか、誰かが助けてくれるのを待つことしかできません。一方で、学び続けている人は「じゃあ次はこう動こう」「この新しいスキルを身につけよう」と自分で状況を打開できます。学ぶことは、変化の激しい時代において自分の身を守る最大の武器なのです。</p>
+          </section>
+
+          <section id="ch-3" class="chapter" data-ch="3">
+            <div class="ch-head"><h4 class="rd" data-ch="3">第3章：一身独立して一国独立す</h4><button type="button" class="ch-play" data-ch="3">▶ この章から朗読</button></div>
+            <p class="rd" data-ch="3">『学問のすゝめ』全体を貫く最も重要なキーワードが「独立自尊（どくりつじそん）」です。そして福澤は「一身独立して一国独立す」と説きました。</p>
+            <p class="rd" data-ch="3">これは「一人ひとりの個人が精神的にも経済的にも自立して初めて、国全体が独立できる」という意味です。現代の働き方に置き換えるなら、「社員一人ひとりが自立して初めて、強いチームや会社がつくれる」ということです。</p>
+            <p class="rd" data-ch="3">終身雇用が当たり前ではなくなった今、一つの会社に依存しきる働き方には大きなリスクがあります。「会社の看板が外れたとき、自分には何ができるのか？」「自分の力で価値を生み出せるか？」。誰かに頼りきりの状態から抜け出し、自分の頭で考え、自分の力で稼ぎ、自分の責任で判断すること。この「個人の自立」こそが、福澤諭吉が150年前に私たちへ残した最大のメッセージです。</p>
+          </section>
+
+          <section id="ch-4" class="chapter" data-ch="4">
+            <div class="ch-head"><h4 class="rd" data-ch="4">第4章：実学（じつがく）のすすめ</h4><button type="button" class="ch-play" data-ch="4">▶ この章から朗読</button></div>
+            <p class="rd" data-ch="4">では、具体的にどんな学問をすればよいのでしょうか。福澤諭吉は、難しい古典を暗記したり、詩を作ったりするだけの「机上の空論」を批判し、日常の生活や仕事ですぐに役立つ生きた知識＝「実学（じつがく）」を学ぶべきだと主張しました。</p>
+            <p class="rd" data-ch="4">現代でいえば、営業の現場で使える交渉術、数字を読み解く会計やデータ分析、AIを使いこなすITスキル、チームを動かすマネジメントなど、すべて立派な「実学」です。</p>
+            <p class="rd" data-ch="4">大切なのは、「知識をコレクションすること」ではなく、「今の仕事にどう活かせるか？」「明日から何を変えるか？」という視点で学ぶことです。1冊の本からたった1つでも行動を変えられるヒントを得られたなら、それこそが本当の意味での「実学」なのです。</p>
+          </section>
+
+          <section id="ch-5" class="chapter" data-ch="5">
+            <div class="ch-head"><h4 class="rd" data-ch="5">まとめ：明日から何を変えるか</h4><button type="button" class="ch-play" data-ch="5">▶ この章から朗読</button></div>
+            <p class="rd" data-ch="5">ここまで『学問のすゝめ』の核心を4つの章で振り返ってきました。最後に、明日からすぐに取り組める3つのアクションをお伝えします。</p>
+            <p class="rd" data-ch="5">1つ目は、「今週、自分の市場価値を上げるために学ぶテーマを1つ決めること」。</p>
+            <p class="rd" data-ch="5">2つ目は、「会社の看板がなくても通用する自分の強みは何か、紙に書き出してみること」。</p>
+            <p class="rd" data-ch="5">3つ目は、「本や音声で学んだ内容は、明日の仕事でどう使うかまで1行でメモすること」。</p>
+            <p class="rd" data-ch="5">「天は人の上に人を造らず、人の下に人を造らず」。今日の小さな学びの選択が、5年後、10年後のあなたの自由をつくります。ぜひ明日の通勤時間から、新しい1ページを開いてみてください。</p>
+          </section>
+        </div>
+
+        <div class="book-cta">
+          <a class="btn btn-accent" href="#cta" data-cta="book_trial" data-plan="standard">ほかの名著も聴く（14日間無料）</a>
+          <p>アプリでは毎週新しい1冊を、章ごとに2〜3分の音声でつまみ聴きできます。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section how">
+  <div class="wrap">
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2 class="h2">はじめ方は、3ステップ</h2>
+    <ol class="steps">
+      <li><p class="num">1</p><p class="t">アプリをダウンロード</p><p class="d">メールアドレスだけで登録できます。14日間は全機能を無料で利用可能。</p></li>
+      <li><p class="num">2</p><p class="t">職種と悩みを選ぶ</p><p class="d">3つの質問に答えるだけで、あなた向けの本棚ができあがります。</p></li>
+      <li><p class="num">3</p><p class="t">気になる章から聴く</p><p class="d">目次を眺めて、ピンときた章をタップ。聴いた内容はメモとして自動で保存されます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing" class="section">
+  <div class="wrap">
+    <p class="eyebrow">PRICING</p>
+    <h2 class="h2">料金プラン</h2>
+    <div class="plans">
+      <div class="plan">
+        <p class="plan-name">ライト</p>
+        <p class="price">¥680<small>／月</small></p>
+        <ul><li>毎月5冊まで聴き放題</li><li>倍速・オフライン再生</li></ul>
+        <a class="btn btn-outline" href="#cta" data-cta="pricing_light" data-plan="light">ライトで始める</a>
+      </div>
+      <div class="plan pop">
+        <p class="plan-name">スタンダード<span class="badge">いちばん人気</span></p>
+        <p class="price">¥1,280<small>／月</small></p>
+        <ul><li>全タイトル聴き放題</li><li>職種別おすすめ（毎週3冊）</li><li>聴いた内容の自動メモ</li></ul>
+        <a class="btn btn-accent" href="#cta" data-cta="pricing_standard" data-plan="standard">14日間無料で試す</a>
+      </div>
+      <div class="plan">
+        <p class="plan-name">チーム</p>
+        <p class="price">¥980<small>／人・月</small></p>
+        <ul><li>スタンダードの全機能</li><li>チーム内での本棚共有</li><li>5名から導入可能</li></ul>
+        <a class="btn btn-outline" href="#cta" data-cta="pricing_team" data-plan="team">導入について問い合わせる</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <p class="eyebrow">USE CASES</p>
+    <h2 class="h2">こんな使い方ができます</h2>
+    <div class="grid">
+      <div class="card"><p class="card-title">通勤時間を、読書時間に</p><p class="sub">片道の通勤や移動のあいだに、1冊分の要点をインプット。毎朝の習慣にできます。</p><p class="voice-note">営業・外回りが多い方に</p></div>
+      <div class="card"><p class="card-title">会議の前に、関係する章だけ</p><p class="sub">テーマに関わる章だけを聴いてから会議へ。議論の引き出しを手早く増やせます。</p><p class="voice-note">企画・マーケティング職の方に</p></div>
+      <div class="card"><p class="card-title">チームで同じ1冊を</p><p class="sub">メンバーで同じ本を聴いて、朝会や1on1で感想を共有。学びをチームの共通言語に。</p><p class="voice-note">マネージャー・チームリーダーの方に</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="wrap faq">
+    <p class="eyebrow">FAQ</p>
+    <h2 class="h2">よくある質問</h2>
+    <dl>
+      <div><dt>Q. 無料期間が終わると自動で課金されますか？</dt><dd>はい。無料期間終了日の前日までにアプリの設定画面から解約すれば、料金は一切かかりません。</dd></div>
+      <div><dt>Q. どんな本が聴けますか？</dt><dd>ビジネス・自己啓発・テクノロジーを中心に、まずは厳選した名著から順次公開中です。第1弾は福澤諭吉『<a href="#book" data-cta="faq_book">学問のすゝめ</a>』。今後も毎週新しいタイトルを追加していきます。</dd></div>
+      <div><dt>Q. 要約だけで本当に身につきますか？</dt><dd>MOKUJIは「全部読む前の地図」として設計しています。気になった章は原書の該当ページへすぐ移動できるので、深く読みたい部分にだけ時間を使えます。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="cta" class="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>明日の通勤から、1冊。</h2>
+      <p>まずは14日間、全タイトルを無料でお試しください。</p>
+      <!-- HubSpotの「収集フォーム」で自動取り込みされるフォーム（id・name属性は変えない） -->
+      <form id="signup-form" name="mokuji-trial-signup">
+        <label class="sr-only" for="email">メールアドレス</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="メールアドレス" required>
+        <button id="signup-button" class="btn btn-accent" type="submit">無料で始める</button>
+      </form>
+      <p class="plan-note" id="plan-note" role="status">チームプラン（5名〜）の導入について、担当者よりご連絡いたします</p>
+      <p class="test-note">※ 無料期間中に解約すれば料金はかかりません</p>
+      <p class="thanks" id="thanks" role="status">ご登録ありがとうございます！確認メールをお送りしました。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <b>MOKUJI</b>
+    <span>&copy; MOKUJI</span>
+  </div>
+</footer>
+
+<script>
+  // ===== GTM用のイベント送信（GA4のイベントとして計測する） =====
+  window.dataLayer = window.dataLayer || [];
+
+  // どのプランのボタンから来たか（フォーム送信時に一緒に送る）
+  var selectedPlan = 'none';
+  var signupButton = document.getElementById('signup-button');
+  var planNote = document.getElementById('plan-note');
+
+  function setPlan(plan) {
+    selectedPlan = plan;
+    if (plan === 'team') {
+      signupButton.textContent = '問い合わせる';
+      planNote.style.display = 'block';
+    } else {
+      signupButton.textContent = '無料で始める';
+      planNote.style.display = 'none';
+    }
+  }
+
+  // CTAクリック：どのボタンが押されたかを cta_id で送る
+  document.querySelectorAll('[data-cta]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (el.dataset.plan) setPlan(el.dataset.plan);
+      window.dataLayer.push({
+        event: 'cta_click',
+        cta_id: el.dataset.cta,
+        cta_text: el.textContent.trim(),
+        plan: el.dataset.plan || ''
+      });
+    });
+  });
+
+  // フォーム送信：GA4推奨イベント generate_lead（plan付き）
+  var form = document.getElementById('signup-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.dataLayer.push({ event: 'generate_lead', form_id: 'mokuji-trial-signup', plan: selectedPlan });
+    form.style.display = 'none';
+    planNote.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  });
+</script>
+
+<script>
+  // ===== 本編プレイヤー（ラジオ対談ver：gakumon.m4a ／ 朗読ver：gakumon-reading.m4a） =====
+  (function () {
+    var CH_NAMES = ['はじめに', '第1章 天は人の上に人を造らず', '第2章 学ぶ人と学ばない人の差', '第3章 一身独立して一国独立す', '第4章 実学のすすめ', 'まとめ 明日から何を変えるか'];
+
+    // 朗読ver（gakumon-reading.m4a）で、全文テキストの各段落が始まる位置（秒）。
+    // 全文テキストの .rd 要素（タイトル・見出し・段落）と同じ順番・同じ数（29個）。
+    // 音声を作り直したときは、ここの数字を合わせてください。
+    var READ_PARA_TIMES = [
+      0, 9.8, 17.5, 25.0, 36.0, 51.0, 67.0, 102.0,     // タイトル〜はじめに
+      125.0, 134.0, 149.0, 168.0,                      // 第1章
+      205.0, 214.0, 247.0,                             // 第2章
+      291.0, 301.0, 315.0, 333.0,                      // 第3章
+      367.0, 373.0, 399.0, 422.0,                      // 第4章
+      446.0, 453.0, 465.0, 475.0, 486.0, 498.0         // まとめ
+    ];
+
+    // ラジオ対談ver（gakumon.m4a）の各章の開始位置（秒）。わかったら入れてください。
+    // 例：[0, 95, 250, 400, 590, 780] 6つすべて入れると、章ボタンでその位置から再生できます。
+    var RADIO_CHAPTER_TIMES = [null, null, null, null, null, null];
+
+    var audios = { radio: document.getElementById('radio-audio'), read: document.getElementById('reading-audio') };
+    var errors = { radio: false, read: false };
+    var players = Array.prototype.slice.call(document.querySelectorAll('.mplayer'));
+    var paras = Array.prototype.slice.call(document.querySelectorAll('#fulltext .rd'));
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[data-ch]'));
+    var state = { mode: 'radio', rate: 1, pid: 'hero', para: -1 };
+    var dragging = false;
+
+    // 章ごとの最初の段落（見出し）
+    var chapterStart = CH_NAMES.map(function (_, ch) {
+      for (var i = 0; i < paras.length; i++) {
+        if (paras[i].tagName === 'H4' && +paras[i].dataset.ch === ch) return i;
+      }
+      return 0;
+    });
+
+    function cur() { return audios[state.mode]; }
+
+    function track(action, extra) {
+      var o = { event: 'player_action', player_action: action, player_mode: state.mode, player_id: state.pid, playback_rate: state.rate };
+      if (extra) for (var k in extra) o[k] = extra[k];
+      window.dataLayer.push(o);
+    }
+
+    function fmt(s) {
+      if (!isFinite(s) || s < 0) return '--:--';
+      s = Math.floor(s);
+      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }
+
+    function radioTimesReady() {
+      return RADIO_CHAPTER_TIMES.every(function (t) { return t != null; });
+    }
+
+    // 朗読verの再生位置から、いま読んでいる段落を求める
+    function paraAt(t) {
+      var idx = 0;
+      for (var i = 0; i < READ_PARA_TIMES.length && i < paras.length; i++) {
+        if (t + 0.05 >= READ_PARA_TIMES[i]) idx = i;
+      }
+      return idx;
+    }
+
+    function currentChapter() {
+      var a = cur();
+      if (a.paused && a.currentTime === 0) return -1;
+      if (state.mode === 'read') return +paras[paraAt(a.currentTime)].dataset.ch;
+      if (!radioTimesReady()) return -1;
+      var c = 0;
+      for (var j = 0; j < RADIO_CHAPTER_TIMES.length; j++) if (a.currentTime >= RADIO_CHAPTER_TIMES[j]) c = j;
+      return c;
+    }
+
+    // ----- 全文テキストのハイライト -----
+    function syncHighlight() {
+      var a = audios.read;
+      var i = (state.mode === 'read' && !(a.paused && a.currentTime === 0)) ? paraAt(a.currentTime) : -1;
+      if (i === state.para) return;
+      state.para = i;
+      paras.forEach(function (p, j) { p.classList.toggle('reading', j === i); });
+      if (i >= 0 && state.pid === 'book' && !a.paused) {
+        paras[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ----- 画面の更新（2つのプレイヤーを同じ状態に揃える） -----
+    function render() {
+      var a = cur();
+      var ch = currentChapter();
+      var err = errors[state.mode];
+      var playing = !a.paused;
+      syncHighlight();
+
+      players.forEach(function (p) {
+        p.querySelectorAll('.tab').forEach(function (t) {
+          t.setAttribute('aria-selected', t.dataset.mode === state.mode ? 'true' : 'false');
+        });
+        var play = p.querySelector('.p-play');
+        var stop = p.querySelector('.p-stop');
+        var seek = p.querySelector('.p-seek');
+        var msg;
+
+        play.disabled = err;
+        stop.disabled = err;
+        seek.disabled = err;
+        seek.max = isFinite(a.duration) ? a.duration : 0;
+        if (!dragging) seek.value = a.currentTime;
+        p.querySelector('.p-time').textContent = fmt(a.currentTime) + ' / ' + fmt(a.duration);
+
+        if (err) msg = '音声を読み込めませんでした。時間をおいて再度お試しください。';
+        else if (state.mode === 'radio') {
+          msg = playing ? '🎧 再生中' + (ch >= 0 ? '：' + CH_NAMES[ch] : '：ラジオ対談ver') : '対談形式で、本の要点をわかりやすく解説します。';
+        } else {
+          msg = playing ? '📖 朗読中：' + CH_NAMES[ch] : '本編の全文を朗読します。読んでいる段落は全文テキストでハイライトされます。';
+        }
+        p.querySelector('.p-status').textContent = msg;
+        play.textContent = playing ? '❚❚ 一時停止' : '▶ 再生';
+        play.setAttribute('aria-label', playing ? '一時停止' : '再生');
+
+        p.querySelectorAll('.p-speeds button').forEach(function (b) {
+          b.classList.toggle('on', +b.dataset.rate === state.rate);
+        });
+        p.querySelectorAll('.chap-btn').forEach(function (b) {
+          b.classList.toggle('now', +b.dataset.ch === ch);
+        });
+      });
+      tocLinks.forEach(function (l) {
+        l.classList.toggle('active', state.mode === 'read' && +l.dataset.ch === ch);
+      });
+    }
+
+    // ----- 音声イベント -----
+    Object.keys(audios).forEach(function (m) {
+      var a = audios[m];
+      ['play', 'pause', 'timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(function (ev) {
+        a.addEventListener(ev, function () { if (m === state.mode) render(); });
+      });
+      a.addEventListener('ended', function () {
+        if (m !== state.mode) return;
+        a.currentTime = 0;
+        track('complete');
+        render();
+      });
+      a.addEventListener('error', function () { errors[m] = true; render(); });
+    });
+
+    function play() {
+      var a = cur();
+      Object.keys(audios).forEach(function (m) { if (audios[m] !== a) audios[m].pause(); });
+      a.playbackRate = state.rate;
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { render(); });
+    }
+
+    function playFrom(t) {
+      cur().currentTime = Math.max(0, t);
+      play();
+    }
+
+    function setMode(m) {
+      if (m === state.mode) return;
+      audios.radio.pause();
+      audios.read.pause();
+      state.mode = m;
+      render();
+      track('mode_switch');
+    }
+
+    // ----- 操作 -----
+    players.forEach(function (p) {
+      var pid = p.dataset.pid;
+      function own() { state.pid = pid; }
+
+      p.querySelectorAll('.tab').forEach(function (t) {
+        t.addEventListener('click', function () { own(); setMode(t.dataset.mode); });
+      });
+
+      p.querySelector('.p-play').addEventListener('click', function () {
+        own();
+        if (cur().paused) { play(); track('play'); } else { cur().pause(); track('pause'); }
+      });
+
+      p.querySelector('.p-stop').addEventListener('click', function () {
+        own();
+        cur().pause();
+        cur().currentTime = 0;
+        render();
+        track('stop');
+      });
+
+      var seek = p.querySelector('.p-seek');
+      seek.addEventListener('input', function () {
+        dragging = true;
+        p.querySelector('.p-time').textContent = fmt(+seek.value) + ' / ' + fmt(cur().duration);
+      });
+      seek.addEventListener('change', function () {
+        dragging = false;
+        own();
+        cur().currentTime = +seek.value;
+        render();
+        track('seek');
+      });
+
+      p.querySelectorAll('.p-speeds button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          own();
+          state.rate = +b.dataset.rate;
+          audios.radio.playbackRate = state.rate;
+          audios.read.playbackRate = state.rate;
+          render();
+          track('rate_change');
+        });
+      });
+
+      p.querySelectorAll('.chap-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          own();
+          var ch = +b.dataset.ch;
+          if (state.mode === 'read') {
+            playFrom(READ_PARA_TIMES[chapterStart[ch]]);
+          } else if (radioTimesReady()) {
+            playFrom(RADIO_CHAPTER_TIMES[ch]);
+          } else {
+            document.getElementById('ch-' + ch).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          track('chapter_jump', { chapter: CH_NAMES[ch] });
+        });
+      });
+    });
+
+    // 全文テキストの「この章から朗読」
+    document.querySelectorAll('.ch-play').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.pid = 'book';
+        if (state.mode !== 'read') setMode('read');
+        var ch = +b.dataset.ch;
+        playFrom(READ_PARA_TIMES[chapterStart[ch]]);
+        track('chapter_jump', { chapter: CH_NAMES[ch] });
+      });
+    });
+
+    render();
+  })();
+</script>
+
+<!-- HubSpot トラッキングコード -->
+<script type="text/javascript" id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/49098911.js"></script>
+<!-- End HubSpot -->
+</body>
+</html>
