@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOKUJI｜ビジネス書は、目次から読めばいい。</title>
-<meta name="description" content="MOKUJIは、話題のビジネス書や名著を目次単位で要約し、1冊15分の音声で届ける読書サブスクです。福澤諭吉『学問のすゝめ』、孫武『孫子』など名著を音声と全文テキストで無料公開中。">
+<meta name="description" content="MOKUJIは、話題のビジネス書や名著を目次単位で要約し、1冊15分の音声で届ける読書サブスクです。福澤諭吉『学問のすゝめ』、孫武『孫子』など名著を無料公開中。">
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -71,7 +71,7 @@ nav a:not(.btn){color:var(--ink);text-decoration:none}
 .book-switch-mini button[aria-selected="true"]{background:var(--accent);color:var(--ink)}
 
 /* ===== player（ラジオ対談 / 朗読） ===== */
-.player{width:100%;max-width:420px;background:var(--green);border-radius:28px;padding:28px;color:#fff}
+.player{position:relative;width:100%;max-width:420px;background:var(--green);border-radius:28px;padding:28px;color:#fff;overflow:hidden}
 .player .label{margin:0;font-size:13px;letter-spacing:.1em;color:var(--green-soft)}
 .player .title{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.4}
 .player .meta{margin:2px 0 0;font-size:14px;color:var(--green-soft)}
@@ -102,22 +102,49 @@ nav a:not(.btn){color:var(--ink);text-decoration:none}
 .features{margin-top:48px;display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .features h3{margin-top:18px;font-weight:700;font-size:22px}
 
-/* 本棚カード（複数冊切り替え） */
-.shelf{margin:28px 0 36px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+/* ジャンルフィルタータブ */
+.genre-bar{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.genre-bar-label{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+.genre-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
+.genre-btn:hover{border-color:var(--green);color:var(--green)}
+.genre-btn[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+/* 本棚カード（全5冊・無料/有料バッジ対応） */
+.shelf{margin:18px 0 40px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .shelf-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:22px 24px;border-radius:20px;border:2px solid var(--line);background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.shelf-card.hidden{display:none}
 .shelf-card:hover{border-color:var(--green);transform:translateY(-2px)}
 .shelf-card[aria-selected="true"]{border-color:var(--green);background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(31,77,63,.16)}
+.shelf-top{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
 .shelf-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--green-soft);color:var(--green)}
-.shelf-card[aria-selected="true"] .shelf-badge{background:var(--accent);color:var(--ink)}
-.shelf-title{margin-top:10px;font-family:var(--display);font-weight:900;font-size:22px;line-height:1.35}
+.shelf-card[aria-selected="true"] .shelf-badge{background:rgba(255,255,255,.18);color:#fff}
+.shelf-status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900}
+.shelf-status.free{background:var(--accent);color:var(--ink)}
+.shelf-status.pro{background:var(--ink);color:#fff}
+.shelf-card[aria-selected="true"] .shelf-status.pro{background:#fff;color:var(--ink)}
+.shelf-title{margin-top:12px;font-family:var(--display);font-weight:900;font-size:21px;line-height:1.35}
 .shelf-author{margin-top:2px;font-size:14px;color:var(--muted)}
 .shelf-card[aria-selected="true"] .shelf-author{color:var(--green-soft)}
 .shelf-desc{margin-top:10px;font-size:14px;line-height:1.6;color:var(--ink-2)}
 .shelf-card[aria-selected="true"] .shelf-desc{color:#E4EFEA}
 
-/* book（無料公開中の本） */
+/* 有料ロックUI */
+.pro-banner{display:none;margin-top:20px;padding:16px 20px;border-radius:16px;background:var(--ink);color:#fff;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pro-banner.show{display:flex}
+.pro-banner p{margin:0;font-size:15px}
+.pro-banner b{color:var(--accent)}
+.lock-box{margin-top:24px;padding:36px 24px;border-radius:20px;background:linear-gradient(180deg,rgba(240,238,231,.65) 0%,#F0EEE7 100%);border:2px dashed var(--line);text-align:center}
+.lock-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--accent);font-size:24px;margin-bottom:12px}
+.lock-box h4{font-size:22px;font-weight:900;color:var(--ink)}
+.lock-box p{margin:10px auto 22px;max-width:480px;color:var(--ink-2);font-size:15px}
+.player-lock-overlay{display:none;position:absolute;inset:0;background:rgba(27,31,42,.9);backdrop-filter:blur(4px);padding:28px;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:10}
+.player-lock-overlay.show{display:flex}
+.player-lock-overlay h4{font-size:20px;color:#fff;margin-top:8px}
+.player-lock-overlay p{font-size:14px;color:#DCE8E2;margin:8px 0 20px;max-width:340px}
+
+/* book（本編詳細） */
 .book-head .h2 small{display:block;margin-top:6px;font-size:clamp(17px,1.8vw,21px);font-weight:700;color:var(--ink-2)}
-.book-meta{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.book-meta{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .book-meta li{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px}
 .book-meta b{color:var(--green)}
 .book-layout{margin-top:44px;display:grid;gap:28px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
@@ -239,7 +266,7 @@ footer{border-top:1px solid var(--line-2)}
     </a>
     <nav aria-label="メインメニュー">
       <a href="#features">特徴</a>
-      <a href="#book" data-cta="nav_book">無料公開中の本（2冊）</a>
+      <a href="#book" data-cta="nav_book">ラインナップ（全5冊・2冊無料）</a>
       <a href="#how">使い方</a>
       <a href="#pricing">料金</a>
       <a href="#faq">よくある質問</a>
@@ -256,19 +283,19 @@ footer{border-top:1px solid var(--line-2)}
     <p class="lead">MOKUJIは、話題のビジネス書や名著を「目次」単位で要約し、1冊15分の音声で届ける読書サブスクです。通勤中に、要点だけを。気になった章だけを深く。</p>
     <div class="actions">
       <a class="btn btn-accent" href="#cta" data-cta="hero_trial" data-plan="standard">14日間無料で試す</a>
-      <a class="btn btn-outline" href="#book" data-cta="hero_book">無料公開中の2冊を読む</a>
+      <a class="btn btn-outline" href="#book" data-cta="hero_book">無料公開中の2冊を体験する</a>
     </div>
     <p class="note">無料期間中に解約すれば料金はかかりません</p>
   </div>
 
   <div class="player-wrap">
-    <!-- プレイヤー①（ヒーロー） -->
+    <!-- プレイヤー①（ヒーロー：無料公開中の2冊をすぐ試聴可能） -->
     <div class="player mplayer" data-pid="hero">
-      <div class="book-switch-mini" role="tablist" aria-label="本の選択">
+      <div class="book-switch-mini" role="tablist" aria-label="無料公開中の本を選択">
         <button type="button" class="js-book-btn" data-book="gakumon" aria-selected="true">📘 学問のすゝめ</button>
-        <button type="button" class="js-book-btn" data-book="sonshi" aria-selected="false">📕 孫子（NEW）</button>
+        <button type="button" class="js-book-btn" data-book="sonshi" aria-selected="false">📕 孫子（無料公開）</button>
       </div>
-      <p class="label">いま聴ける本</p>
+      <p class="label">いま無料で聴ける本</p>
       <p class="title js-p-title">学問のすゝめ</p>
       <p class="meta js-p-meta">福澤諭吉 ・ 全6章</p>
       <div class="mode-tabs" role="tablist" aria-label="再生モード">
@@ -325,34 +352,80 @@ footer{border-top:1px solid var(--line-2)}
       </div>
       <div>
         <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1F4D3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6l4.5 9.5L37 17l-7.5 7 2 10.5L22 29.5 12.5 34.5l2-10.5L7 17l10.5-1.5z"/></svg>
-        <h3>03 職種別のおすすめ</h3>
-        <p class="sub">営業・企画・マネージャーなど職種と悩みに合わせて、毎週3冊を厳選してお届けします。</p>
+        <h3>03 職種・テーマ別のおすすめ</h3>
+        <p class="sub">キャリア・経営戦略・メンタル・リーダーシップ・組織論など、職種と悩みに合わせて厳選してお届けします。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 無料公開中の本（本棚切り替え対応） ===== -->
+<!-- ===== ラインナップ（全5冊：2冊無料＋3冊会員限定ロック＋ジャンル別フィルター） ===== -->
 <section id="book" class="section sand">
   <div class="wrap">
     <div class="book-head">
-      <p class="eyebrow">FREE SAMPLE｜無料公開中のラインナップ</p>
-      <h2 class="h2">タップして本を切り替える<small>名著の要点を「音声＋目次連動テキスト」で体験できます</small></h2>
+      <p class="eyebrow">LIBRARY｜公開中のラインナップ（全5冊）</p>
+      <h2 class="h2">ジャンル・悩みから本を選ぶ<small>まずは無料公開中の2冊で「ラジオ対談＋朗読テキスト連動」を体験できます</small></h2>
     </div>
 
-    <!-- 本棚カード（2冊切り替え） -->
-    <div class="shelf" role="tablist" aria-label="無料公開中の本を選択">
-      <button type="button" class="shelf-card js-book-btn" data-book="gakumon" aria-selected="true">
-        <span class="shelf-badge">第1弾 ｜ キャリア・自立</span>
+    <!-- ジャンル別フィルター -->
+    <div class="genre-bar" role="tablist" aria-label="ジャンルで絞り込む">
+      <span class="genre-bar-label">ジャンル：</span>
+      <button type="button" class="genre-btn" data-genre="all" aria-selected="true">すべて（5冊）</button>
+      <button type="button" class="genre-btn" data-genre="career">キャリア・戦略（無料公開）</button>
+      <button type="button" class="genre-btn" data-genre="mental">メンタル・感情管理</button>
+      <button type="button" class="genre-btn" data-genre="leader">リーダーシップ・組織論</button>
+    </div>
+
+    <!-- 本棚カード（全5冊） -->
+    <div class="shelf" role="tablist" aria-label="本を選択">
+      <button type="button" class="shelf-card js-book-btn" data-book="gakumon" data-genre="career" aria-selected="true">
+        <div class="shelf-top">
+          <span class="shelf-badge">キャリア・自立</span>
+          <span class="shelf-status free">FREE 無料公開</span>
+        </div>
         <span class="shelf-title">15分でわかる『学問のすゝめ』</span>
         <span class="shelf-author">福澤諭吉 ・ ラジオ対談＆朗読ver</span>
         <span class="shelf-desc">「天は人の上に人を造らず」の厳しい続きとは？変化の時代を生き抜く自立の教科書。</span>
       </button>
-      <button type="button" class="shelf-card js-book-btn" data-book="sonshi" aria-selected="false">
-        <span class="shelf-badge">第2弾 NEW ｜ 経営戦略・交渉術</span>
+
+      <button type="button" class="shelf-card js-book-btn" data-book="sonshi" data-genre="career" aria-selected="false">
+        <div class="shelf-top">
+          <span class="shelf-badge">経営戦略・交渉術</span>
+          <span class="shelf-status free">FREE 無料公開</span>
+        </div>
         <span class="shelf-title">15分でわかる『孫子』</span>
-        <span class="shelf-author">孫武 ・ 朗読ver（テキスト連動）</span>
+        <span class="shelf-author">孫武 ・ ラジオ対談＆朗読ver</span>
         <span class="shelf-desc">「彼を知り己を知れば百戦殆うからず」。消耗戦を避け、戦わずして勝つ戦略のバイブル。</span>
+      </button>
+
+      <button type="button" class="shelf-card js-book-btn" data-book="jiseiroku" data-genre="mental" aria-selected="false">
+        <div class="shelf-top">
+          <span class="shelf-badge">メンタル・感情管理</span>
+          <span class="shelf-status pro">🔒 会員限定</span>
+        </div>
+        <span class="shelf-title">15分でわかる『自省録』</span>
+        <span class="shelf-author">マルクス・アウレリウス ・ ラジオ＆朗読</span>
+        <span class="shelf-desc">古代ローマ皇帝が戦場のテントで綴った、理不尽な職場のストレスに動じない究極のメンタル術。</span>
+      </button>
+
+      <button type="button" class="shelf-card js-book-btn" data-book="rongo" data-genre="leader" aria-selected="false">
+        <div class="shelf-top">
+          <span class="shelf-badge">リーダーシップ・人間関係</span>
+          <span class="shelf-status pro">🔒 会員限定</span>
+        </div>
+        <span class="shelf-title">15分でわかる『論語』</span>
+        <span class="shelf-author">孔子 ・ ラジオ＆朗読</span>
+        <span class="shelf-desc">2500年読み継がれる「人間力」の原点。言葉ではなく背中で信頼を勝ち取りチームを動かす知恵。</span>
+      </button>
+
+      <button type="button" class="shelf-card js-book-btn" data-book="leviathan" data-genre="leader" aria-selected="false">
+        <div class="shelf-top">
+          <span class="shelf-badge">組織論・ガバナンス</span>
+          <span class="shelf-status pro">🔒 会員限定</span>
+        </div>
+        <span class="shelf-title">15分でわかる『リヴァイアサン』</span>
+        <span class="shelf-author">トマス・ホッブズ ・ ラジオ＆朗読</span>
+        <span class="shelf-desc">優秀な人が集まっても崩壊する組織の正体とは？メンバーの自由と挑戦を守るルール設計の教科書。</span>
       </button>
     </div>
 
@@ -360,6 +433,12 @@ footer{border-top:1px solid var(--line-2)}
       <h3 class="h2" id="js-book-heading">15分でわかる『学問のすゝめ』（福澤諭吉）<small id="js-book-subheading">現代のビジネスパーソンが学ぶべき「自立」の教科書</small></h3>
     </div>
     <ul class="book-meta" id="js-book-meta"></ul>
+
+    <!-- 有料会員限定バナー（3〜5冊目選択時のみ表示） -->
+    <div id="js-pro-banner" class="pro-banner">
+      <p>🔒 このタイトルは<b>有料会員限定コンテンツ</b>です（ダイジェストと導入部分まで無料でお試しいただけます）</p>
+      <a class="btn btn-accent" style="min-height:42px;padding:0 20px;font-size:14px" href="#cta" data-cta="pro_banner_trial" data-plan="standard">14日間無料で全編を聴く</a>
+    </div>
 
     <div class="book-layout">
       <aside class="toc" aria-label="この本の目次">
@@ -378,6 +457,14 @@ footer{border-top:1px solid var(--line-2)}
         <div class="listen">
           <!-- プレイヤー②（本編） -->
           <div class="player mplayer" data-pid="book">
+            <!-- 有料ロック時のオーバーレイ -->
+            <div id="js-player-lock" class="player-lock-overlay">
+              <span style="font-size:32px">🔒</span>
+              <h4>会員限定コンテンツです</h4>
+              <p>14日間の無料トライアルに登録すると、ラジオ対談ver・朗読verのすべてを制限なくお聴きいただけます。</p>
+              <a class="btn btn-accent" style="min-height:46px;font-size:15px" href="#cta" data-cta="player_lock_trial" data-plan="standard">14日間無料で聴き放題を試す</a>
+            </div>
+
             <p class="label">本編</p>
             <p class="title js-p-title">15分でわかる『学問のすゝめ』</p>
             <p class="meta js-p-meta">ラジオ対談で聴く、または全文テキストと一緒に朗読で聴く</p>
@@ -410,8 +497,8 @@ footer{border-top:1px solid var(--line-2)}
         </div>
 
         <div class="book-cta">
-          <a class="btn btn-accent" href="#cta" data-cta="book_trial" data-plan="standard">ほかの名著も聴く（14日間無料）</a>
-          <p>アプリでは毎週新しい1冊を、章ごとに2〜3分の音声でつまみ聴きできます。</p>
+          <a class="btn btn-accent" href="#cta" data-cta="book_trial" data-plan="standard">全5タイトルを聴き放題で試す（14日間無料）</a>
+          <p>無料期間中に解約すれば料金は一切かかりません。</p>
         </div>
       </article>
     </div>
@@ -475,7 +562,7 @@ footer{border-top:1px solid var(--line-2)}
     <h2 class="h2">よくある質問</h2>
     <dl>
       <div><dt>Q. 無料期間が終わると自動で課金されますか？</dt><dd>はい。無料期間終了日の前日までにアプリの設定画面から解約すれば、料金は一切かかりません。</dd></div>
-      <div><dt>Q. どんな本が聴けますか？</dt><dd>ビジネス・自己啓発・テクノロジーを中心に、まずは厳選した名著から順次公開中です。現在は福澤諭吉『<a href="#book" data-cta="faq_book">学問のすゝめ</a>』と孫武『<a href="#book" data-cta="faq_book_sonshi">孫子</a>』を無料公開中。今後も毎週新しいタイトルを追加していきます。</dd></div>
+      <div><dt>Q. どんな本が聴けますか？</dt><dd>キャリア・経営戦略・メンタル・リーダーシップ・組織論などの名著を順次公開中です。現在は『<a href="#book" data-cta="faq_book">学問のすゝめ</a>』と『<a href="#book" data-cta="faq_book_sonshi">孫子</a>』を無料公開中、さらに『自省録』『論語』『リヴァイアサン』の計5タイトルを公開しています。</dd></div>
       <div><dt>Q. 要約だけで本当に身につきますか？</dt><dd>MOKUJIは「全部読む前の地図」として設計しています。気になった章は原書の該当ページへすぐ移動できるので、深く読みたい部分にだけ時間を使えます。</dd></div>
     </dl>
   </div>
@@ -546,10 +633,14 @@ footer{border-top:1px solid var(--line-2)}
 </script>
 
 <script>
-  // ===== 複数冊データ＆プレイヤー制御 =====
+  // ===== 全5冊データ＆プレイヤー・有料ロック・ジャンルフィルター制御 =====
   (function () {
+    // URLに ?demo=true をつけると全5冊のロックを解除して社内確認可能
+    var isDemoUnlocked = new URLSearchParams(window.location.search).get('demo') === 'true';
+
     var BOOKS = {
       gakumon: {
+        isFree: true,
         shortTitle: '学問のすゝめ',
         fullTitle: '15分でわかる『学問のすゝめ』（福澤諭吉）',
         subTitle: '現代のビジネスパーソンが学ぶべき「自立」の教科書',
@@ -659,6 +750,7 @@ footer{border-top:1px solid var(--line-2)}
       },
 
       sonshi: {
+        isFree: true,
         shortTitle: '孫子',
         fullTitle: '15分でわかる『孫子』（孫武）',
         subTitle: '現代のビジネスパーソンが学ぶべき「戦わずして勝つ戦略」の教科書',
@@ -769,6 +861,342 @@ footer{border-top:1px solid var(--line-2)}
             ]
           }
         ]
+      },
+
+      jiseiroku: {
+        isFree: false,
+        shortTitle: '自省録',
+        fullTitle: '15分でわかる『自省録』（マルクス・アウレリウス）',
+        subTitle: '現代のビジネスパーソンが学ぶべき、感情を整え揺るがない自分をつくるメンタルの教科書',
+        author: 'マルクス・アウレリウス',
+        genre: 'メンタル・感情管理 / ストア派哲学',
+        time: '聴く時間 15分 / 読む時間 3分',
+        radioSrc: 'jiseiroku.m4a',
+        readSrc: 'jiseiroku-reading.m4a',
+        chNames: [
+          'はじめに 自分の心だけが唯一の自由な場所',
+          '第1章 コントロールできることとできないこと',
+          '第2章 朝、家を出る前に「嫌な人」を想定する',
+          '第3章 「今、この瞬間」の目の前の仕事に集中',
+          '第4章 逆境こそが新しい道を開く燃料になる',
+          'まとめ 明日から何を変えるか'
+        ],
+        readParaTimes: [
+          0, 9.0, 18.0, 26.0, 35.0, 50.0, 67.0, 86.0,
+          106.0, 115.0, 130.0, 146.0, 166.0, 183.0,
+          202.0, 211.0, 224.0, 240.0, 256.0, 274.0,
+          294.0, 303.0, 316.0, 331.0, 346.0, 364.0,
+          384.0, 393.0, 408.0, 424.0, 441.0, 459.0,
+          478.0, 487.0, 500.0, 513.0, 526.0, 540.0
+        ],
+        introQuote: '「君の人生は、君の思考が作り上げる」',
+        introBody: '——今から約1800年前、ローマ帝国の頂点に立ちながら戦場のテントの中で書き綴られた日記、それが古代ローマ皇帝マルクス・アウレリウスの『自省録』です。疫病・戦争・裏切りという過酷なプレッシャーの中で、彼がどうやって冷静さを保ち続けたのか、究極のメンタル術を解説します。',
+        points: [
+          {
+            chap: '要点 1 ／ 第1章',
+            title: 'コントロールできることと、できないことを分ける',
+            body: '上司の機嫌や過去の失敗など、自分で変えられないことに心を奪われるのがストレスの最大原因です。「相手の反応」ではなく「自分が今できる最善の行動」だけに意識を集中させましょう。',
+            keyword: 'キーワード：判断が君を傷つける'
+          },
+          {
+            chap: '要点 2 ／ 第2章',
+            title: '朝、家を出る前に「嫌な人」を想定しておく',
+            body: '「人は礼儀正しいはずだ」と期待するから理不尽な態度にショックを受けます。朝から「今日もいろんな人がいる」と期待値を調整しておけば、いざ出会っても冷静に受け流せます。',
+            keyword: 'キーワード：期待値の事前調整'
+          },
+          {
+            chap: '要点 3 ／ 第3〜4章',
+            title: '「今この15分」に集中し、逆境を燃料に変える',
+            body: '未来の不安を手放し、目の前の15分で終わるタスクだけに意識を絞ること。そして壁にぶつかったときは「この制約があるからこそ打てる新しい手は何か？」と逆転の発想で燃料に変えます。',
+            keyword: 'キーワード：道を塞ぐものが道になる'
+          }
+        ],
+        actions: [
+          'イラッとしたり不安になったりしたら「自分でコントロールできることか？」と紙に仕分けする',
+          '朝、仕事に向かう前に「今日も理不尽なことは起きるかもしれない」と心構えをしておく',
+          '不安で動けないときは未来の心配を手放し、今この15分でやるべき1つの作業だけに集中する'
+        ],
+        ftHeadTitle: '【MOKUJI 本編】15分でわかる『自省録』（マルクス・アウレリウス）',
+        ftHeadSub: '〜感情を整え、揺るがない自分をつくるメンタルの教科書〜',
+        chapters: [
+          {
+            title: 'はじめに：自分の心だけが、唯一の自由な場所である',
+            paras: [
+              { text: '「君の人生は、君の思考が作り上げる」。', quote: true },
+              { text: '今から約1800年前、ローマ帝国の頂点に立ちながら、戦場のテントの中で書き綴られた日記があります。それが古代ローマ皇帝マルクス・アウレリウスの『自省録』です。' },
+              { text: '皇帝といえば、富も権力もすべてを手に入れた最強の人物を想像するかもしれません。しかし、実際の彼の人生は、疫病の流行、終わりのない戦争、身内の裏切り、そして重すぎる責任との戦いの連続でした。' },
+              { text: 'そんな過酷なプレッシャーの中で、彼がどうやって自分の心を保ち、冷静な判断を下し続けたのか。本書には、ストレスや人間関係に悩む現代のビジネスパーソンが、今日から使える究極のメンタル術が詰まっています。' }
+            ]
+          },
+          {
+            title: '第1章：コントロールできることと、できないことを分ける',
+            paras: [
+              { text: '私たちが仕事でストレスを感じる最大の原因は、自分でコントロールできないことに心を奪われるからです。' },
+              { text: 'たとえば、上司の機嫌、取引先の反応、過去の失敗、あるいは景気や市場の変化。これらはどれだけ悩んでも、自分の力では直接変えられません。' },
+              { text: 'マルクス・アウレリウスはこう記しています。「外界の出来事そのものが君を傷つけるのではない。それをどう受け止めるかという、君自身の判断が君を傷つけるのだ」。' },
+              { text: '雨が降ること自体は変えられませんが、傘をさすか、雨を楽しむかは自分で選べます。ビジネスでも同じです。「相手の反応」ではなく、「自分が今できる最善の行動」だけに意識を集中させること。これが心を乱さないための第一歩です。' }
+            ]
+          },
+          {
+            title: '第2章：朝、家を出る前に「嫌な人」を想定しておく',
+            paras: [
+              { text: '職場の人間関係に疲れたとき、特効薬になる有名な一節があります。' },
+              { text: '「朝目を覚ましたら、自分にこう言い聞かせよ。今日私は、おせっかいな人、恩知らずな人、傲慢な人、嘘つきな人に出会うだろう」。' },
+              { text: '一見ネガティブに聞こえるかもしれませんが、これは「期待値をあらかじめ調整しておく」という高度な心理テクニックです。' },
+              { text: '私たちは無意識に「人はみんな礼儀正しく、自分のことを理解してくれるはずだ」と期待しています。だからこそ、理不尽な態度をとられると強い怒りやショックを受けるのです。' },
+              { text: '最初から「世の中にはいろんな人がいて当たり前」と心構えをしておけば、いざ嫌な相手に出会っても「ああ、予定通りだな」と冷静に受け流すことができます。相手を変えようとするエネルギーを、自分の仕事を守るために使いましょう。' }
+            ]
+          },
+          {
+            title: '第3章：「今、この瞬間」の目の前の仕事だけに集中する',
+            paras: [
+              { text: '未来への不安や、過去への後悔で頭がいっぱいになり、目の前の作業が手につかないことはありませんか。' },
+              { text: '『自省録』では、私たちが生きているのは「過去」でも「未来」でもなく、「今という一瞬」だけだと説きます。' },
+              { text: '「未来のことで心を乱すな。その時が来れば、今と同じ理性が君を助けてくれる」。' },
+              { text: '大きなプロジェクトや困難なトラブルを前にすると、つい全体像の重さに圧倒されてしまいます。そんなときは、まず深呼吸をして「今この15分で終わらせるタスクは何か」だけに意識を絞ってください。人生も仕事も、結局は「今目の前にある一つの行動」の積み重ねでしかありません。' }
+            ]
+          },
+          {
+            title: '第4章：逆境こそが、新しい道を開く燃料になる',
+            paras: [
+              { text: '仕事をしていると、理不尽なクレーム、予算の削減、突然の方針転換など、思い通りにいかない壁に必ずぶつかります。' },
+              { text: 'そんなとき、マルクス・アウレリウスは逆転の発想を提示します。「行動の障害となるものが、行動を前進させる。道を塞ぐものが、そのまま道になる」。' },
+              { text: '火が燃え盛るとき、そこに投げ込まれた薪は火を消すのではなく、むしろ炎を大きくする燃料になります。同じように、トラブルや制約は「自分が成長するチャンス」や「新しい工夫を生み出すきっかけ」に変えることができます。' },
+              { text: '「最悪だ」と立ち止まるか、「この制約があるからこそ、どんな新しい手が打てるか？」と問い直すか。その視点の切り替えが、ピンチをチャンスに変えるのです。' }
+            ]
+          },
+          {
+            title: 'まとめ：明日から何を変えるか',
+            paras: [
+              { text: 'ここまで『自省録』の核心を4つの章で振り返ってきました。最後に、明日からすぐに取り組める3つのアクションをお伝えします。' },
+              { text: '1つ目は、「イラッとしたり不安になったりしたら、これは自分でコントロールできることか？と紙に書いて仕分けすること」。' },
+              { text: '2つ目は、「朝、仕事に向かう前に、今日も理不尽なことは起きるかもしれないとあらかじめ心構えをしておくこと」。' },
+              { text: '3つ目は、「不安で動けないときは、未来の心配を一度手放し、今この15分でやるべき1つの作業だけに集中すること」。' },
+              { text: '「君の人生は、君の思考が作り上げる」。外界の嵐に振り回されず、自分の内側に静かで強い城を築くこと。ぜひ明日の朝から、『自省録』の知恵を実践してみてください。' }
+            ]
+          }
+        ]
+      },
+
+      rongo: {
+        isFree: false,
+        shortTitle: '論語',
+        fullTitle: '15分でわかる『論語』（孔子）',
+        subTitle: '現代のビジネスパーソンが学ぶべき、信頼を築きチームを動かすリーダーシップの教科書',
+        author: '孔子（こうし）',
+        genre: 'リーダーシップ・人間関係 / 東洋思想',
+        time: '聴く時間 15分 / 読む時間 3分',
+        radioSrc: 'rongo.m4a',
+        readSrc: 'rongo-reading.m4a',
+        chNames: [
+          'はじめに 人を動かす「人間力」の原点',
+          '第1章 自分がされて嫌なことを人にしない',
+          '第2章 言葉ではなく「背中」で信頼を勝ち取る',
+          '第3章 「知らないこと」を認める勇気',
+          '第4章 誰とどんな志で働くかを大切にする',
+          'まとめ 明日から何を変えるか'
+        ],
+        readParaTimes: [
+          0, 8.5, 16.5, 25.0, 35.0, 51.0, 68.0, 88.0,
+          108.0, 117.0, 132.0, 148.0, 166.0, 185.0,
+          205.0, 214.0, 229.0, 245.0, 263.0, 282.0,
+          302.0, 311.0, 325.0, 342.0, 359.0, 377.0,
+          397.0, 406.0, 421.0, 437.0, 454.0, 472.0,
+          491.0, 500.0, 513.0, 526.0, 539.0, 554.0
+        ],
+        introQuote: '「己の欲せざるところは、人に施すなかれ」',
+        introBody: '——今から約2500年前、古代中国の思想家・孔子と弟子たちの対話を記録した『論語』。渋沢栄一をはじめ日本の名だたる経営者が愛読してきた本書には、小手先のテクニックではなく、部下や同僚から心から信頼されるリーダーのあり方が詰まっています。',
+        points: [
+          {
+            chap: '要点 1 ／ 第1章',
+            title: 'すべての基本は「恕（思いやり）」にある',
+            body: '「自分がされて嫌なことは、相手にもしない」。説明不足のまま部下を責めたり、相手の都合を考えず急な依頼を押し付けたりしないこと。日々の小さな配慮が信頼をつくります。',
+            keyword: 'キーワード：己の欲せざるところは人に施すなかれ'
+          },
+          {
+            chap: '要点 2 ／ 第2〜3章',
+            title: '言行一致と「知らないこと」を認める勇気',
+            body: '口先だけのリーダーに人はついてきません。約束を守る背中で示し、分からないことやミスは知ったかぶりをせず素直に認めることで、職場の心理的安全性が高まります。',
+            keyword: 'キーワード：知るを知るとなし知らざるを知らずとなす'
+          },
+          {
+            chap: '要点 3 ／ 第4章',
+            title: '目先の損得ではなく「誠実さ」が仲間を呼ぶ',
+            body: '「徳は孤ならず、必ず隣あり」。目先の条件や損得勘定ではなく、誠実さや社会への貢献を大切にして働く人の周りには、必ず同じ志を持つ仲間や応援者が集まります。',
+            keyword: 'キーワード：徳は孤ならず必ず隣あり'
+          }
+        ],
+        actions: [
+          'メールを送る前や発言をする前に「これを言われたら相手はどう感じるか？」と3秒立ち止まる',
+          '部下や後輩に求める前に、まず自分自身が期限や約束を誰よりも誠実に守る',
+          '分からないことやミスがあったとき、見栄を張らずに素直に認め周囲に助けを求める'
+        ],
+        ftHeadTitle: '【MOKUJI 本編】15分でわかる『論語』（孔子）',
+        ftHeadSub: '〜信頼を築き、チームを動かすリーダーシップの教科書〜',
+        chapters: [
+          {
+            title: 'はじめに：小手先のテクニックではなく、人の心を動かす「人間力」の原点',
+            paras: [
+              { text: '「学びて時にこれを習う、また説ばしからずや」。', quote: true },
+              { text: '今から約2500年前、古代中国の春秋時代に生きた思想家、孔子と、その弟子たちの対話を記録した書物、それが『論語』です。' },
+              { text: 'ビジネス書の世界では、毎年のように新しいマネジメント手法やコミュニケーション術が登場します。しかし、人の心の本質は2500年前から何ひとつ変わっていません。' },
+              { text: '渋沢栄一をはじめ、日本の名だたる経営者たちがバイブルとして愛読してきた『論語』には、部下や同僚から心から信頼され、自然と周囲が協力したくなるリーダーのあり方が詰まっています。' }
+            ]
+          },
+          {
+            title: '第1章：すべての基本は「自分がされて嫌なことを、人にしない」こと',
+            paras: [
+              { text: 'ある日、弟子のひとりである子貢（しこう）が孔子に尋ねました。「一生をかけて実践すべき、たった一つの言葉があるとすれば何でしょうか」。' },
+              { text: '孔子は即座にこう答えました。「それは、恕（じょ）、思いやりである。己の欲せざるところは、人に施すなかれ」。' },
+              { text: '自分がされて嫌なことは、相手にもしない。あまりにもシンプルで、子どもの頃に教わるような当たり前の一節です。' },
+              { text: 'しかし、ビジネスの現場で忙しさに追われると、私たちはついこの基本を忘れてしまいます。自分が説明不足のまま部下を責めたり、相手の都合を考えずに急な依頼を押し付けたりしていないでしょうか。信頼関係は、派手なプレゼンではなく、こうした日々の小さな配慮の積み重ねから生まれます。' }
+            ]
+          },
+          {
+            title: '第2章：リーダーは「言葉」ではなく「背中」で信頼を勝ち取る',
+            paras: [
+              { text: 'チームを率いる立場になると、つい正論や立派な目標を語りたくなります。しかし孔子は、口先だけのリーダーを厳しく戒めました。' },
+              { text: '「君子は言に訥（とつ）にして、行いに敏（びん）ならんと欲す」。つまり、優れたリーダーは口数が少なくても、行動は誰よりも素早いという意味です。' },
+              { text: 'また、「その身正しければ、令せずして行わる」とも説いています。リーダー自身が約束を守り、誠実に仕事に向き合っていれば、細かい指示を出さなくてもメンバーは自然とついてきます。逆に、自分がやっていないことを部下にどれだけ命じても、組織は決して動きません。' }
+            ]
+          },
+          {
+            title: '第3章：「知らないこと」を認める勇気が、成長と信頼を生む',
+            paras: [
+              { text: '仕事で分からないことやミスがあったとき、見栄を張って知ったかぶりをしたり、言い訳をしたりしてしまうことはありませんか。' },
+              { text: '孔子は「知るを知るとなし、知らざるを知らずとなす、これ知るなり」と語りました。知っていることは知っていると言い、知らないことは素直に知らないと認めることこそが、本当の知性であるという教えです。' },
+              { text: '分からないことを「教えてください」と素直に言える人は、周囲から安心感を持たれ、どんどん知識を吸収して成長します。知ったかぶりをやめるだけで、職場の風通しは驚くほど良くなります。' }
+            ]
+          },
+          {
+            title: '第4章：「何をするか」よりも「誰と、どんな志で働くか」を大切にする',
+            paras: [
+              { text: 'キャリアや仕事選びに迷ったとき、私たちはつい給料や肩書きといった目先の条件ばかりに目を向けがちです。' },
+              { text: 'しかし孔子はこう言います。「義を見てせざるは、勇なきなり」。人として正しいと分かっていることを実行しないのは、勇気がないのと同じだという意味です。' },
+              { text: 'また、「徳は孤ならず、必ず隣あり」とも説いています。目先の損得ではなく、誠実さや社会への貢献を大切にして働く人の周りには、必ず同じ志を持つ仲間や応援者が集まってきます。長期的なキャリアの成功は、損得勘定ではなく「誠実さ」によって支えられているのです。' }
+            ]
+          },
+          {
+            title: 'まとめ：明日から何を変えるか',
+            paras: [
+              { text: 'ここまで『論語』の核心を4つの章で振り返ってきました。最後に、明日からすぐに取り組める3つのアクションをお伝えします。' },
+              { text: '1つ目は、「メールを送る前や発言をする前に、これを言われたら相手はどう感じるか？と3秒だけ立ち止まること」。' },
+              { text: '2つ目は、「部下や後輩に求める前に、まず自分自身が期限や約束を誰よりも誠実に守ること」。' },
+              { text: '3つ目は、「分からないことやミスがあったとき、見栄を張らずに素直に認め、周囲に助けを求めること」。' },
+              { text: '「過ちて改めざる、これを過ちという」。失敗すること自体は過ちではなく、それを直さないことこそが過ちです。ぜひ明日の仕事から、『論語』の知恵を一つずつ実践してみてください。' }
+            ]
+          }
+        ]
+      },
+
+      leviathan: {
+        isFree: false,
+        shortTitle: 'リヴァイアサン',
+        fullTitle: '15分でわかる『リヴァイアサン』（トマス・ホッブズ）',
+        subTitle: '現代のビジネスパーソンが学ぶべき、組織にルールと秩序を生み出すガバナンスの教科書',
+        author: 'トマス・ホッブズ',
+        genre: '組織論・ガバナンス / 社会契約論',
+        time: '聴く時間 15分 / 読む時間 3分',
+        radioSrc: 'leviathan.m4a',
+        readSrc: 'leviathan-reading.m4a',
+        chNames: [
+          'はじめに ルールがないと組織は崩壊する',
+          '第1章 性善説に頼りすぎると混乱に陥る',
+          '第2章 安心して働くための「社会契約」を結ぶ',
+          '第3章 「決める権限」を一本化しスピードを上げる',
+          '第4章 ルールは「自由」を守るためにある',
+          'まとめ 明日から何を変えるか'
+        ],
+        readParaTimes: [
+          0, 9.0, 17.5, 25.5, 35.5, 51.0, 68.0, 87.0,
+          107.0, 116.0, 131.0, 148.0, 167.0,
+          187.0, 196.0, 211.0, 228.0, 247.0,
+          267.0, 276.0, 291.0, 308.0, 327.0, 345.0,
+          365.0, 374.0, 389.0, 406.0, 424.0, 442.0,
+          462.0, 471.0, 485.0, 499.0, 513.0, 528.0
+        ],
+        introQuote: '「万人の万人に対する闘争」',
+        introBody: '——今から約370年前、内戦の混乱を目の当たりにした哲学者トマス・ホッブズが著した『リヴァイアサン』。スタートアップの組織づくりやプロジェクトのルール設計など、優秀なメンバーが力を発揮するための「仕組みとガバナンス」の本質を解説します。',
+        points: [
+          {
+            chap: '要点 1 ／ 第1〜2章',
+            title: '性善説を捨て、最初の「社会契約（グラウンドルール）」を結ぶ',
+            body: 'ルールがない状態では、忙しくなった瞬間に責任の押し付け合いが始まります。最初に連絡手段・役割分担・評価基準を全員で合意しておくことで、余計な疑心暗鬼をなくせます。',
+            keyword: 'キーワード：自然状態から社会契約へ'
+          },
+          {
+            chap: '要点 2 ／ 第3章',
+            title: '「決める権限」を一本化し、意思決定のスピードを上げる',
+            body: '全員が意見を出すだけで誰も決断しない会議は組織を停滞させます。現場の意見を集めたうえで「最終決断は誰が下すか」を明確にすることで、組織のスピードが上がります。',
+            keyword: 'キーワード：決める権限の一本化'
+          },
+          {
+            chap: '要点 3 ／ 第4章',
+            title: 'ルールは人を縛る鎖ではなく「自由と挑戦」を守る防波堤',
+            body: '無秩序な職場では声の大きい人だけが得をし、真面目な人が委縮します。明確なルールと公平な評価があるからこそ、メンバーは安心して新しい挑戦ができるのです。',
+            keyword: 'キーワード：自由を守る防波堤'
+          }
+        ],
+        actions: [
+          '新しいプロジェクトを始める際、個人の善意に頼らず連絡手段や役割分担のルールを明文化する',
+          '会議や業務の進め方で迷いが出ないよう、最終的な意思決定者が誰なのかを明確にする',
+          'ルールをつくるとき、管理するためではなく「メンバーが安心して挑戦できる環境を守るため」と共有する'
+        ],
+        ftHeadTitle: '【MOKUJI 本編】15分でわかる『リヴァイアサン』（トマス・ホッブズ）',
+        ftHeadSub: '〜組織にルールと秩序を生み出し、チームを機能させるガバナンスの教科書〜',
+        chapters: [
+          {
+            title: 'はじめに：なぜ優秀な人が集まっても、ルールがないと組織は崩壊するのか',
+            paras: [
+              { text: '「万人の万人に対する闘争」。', quote: true },
+              { text: '今から約370年前、17世紀のイギリスで内戦の混乱を目の当たりにした哲学者、トマス・ホッブズが書き上げた大著、それが『リヴァイアサン』です。' },
+              { text: '旧約聖書に登場する巨大な海の怪物の名を冠したこの本は、もともと「国家や法律はなぜ存在するのか」を解き明かした政治哲学の古典です。' },
+              { text: 'しかし現代のビジネスシーンにおいても、スタートアップの組織づくりや、プロジェクトのルール設計、リモートワーク時代のマネジメントなど、あらゆるチーム運営に通じる本質的な知恵が詰まっています。' }
+            ]
+          },
+          {
+            title: '第1章：性善説に頼りすぎると、組織は「自然状態」の混乱に陥る',
+            paras: [
+              { text: 'ホッブズは、ルールや権限が存在しない状態を「自然状態」と呼びました。' },
+              { text: 'もし会社やチームに明確な役割分担やルールがなく、「みんな善意でうまくやってくれるはずだ」と性善説だけに頼ったらどうなるでしょうか。' },
+              { text: '最初は良くても、忙しくなったり利害がぶつかったりした瞬間、責任の押し付け合いや足の引っ張り合いが始まります。ホッブズは、人間が本来持つ「自分を守りたい」「他人に負けたくない」という本能を直視し、性善説ではなく「仕組みとルール」で秩序をつくる必要性を説きました。' }
+            ]
+          },
+          {
+            title: '第2章：チーム全員が安心して働くための「社会契約」を結ぶ',
+            paras: [
+              { text: 'では、どうすれば争いのない協力体制をつくれるのでしょうか。ホッブズが導き出した答えが「社会契約」です。' },
+              { text: 'それは、メンバーひとりひとりが「自分の好き勝手に動く権利」を少しずつ手放し、その代わりに「全員が共通のルールに従うことで、お互いの安全と利益を守る」という合意を結ぶことです。' },
+              { text: 'ビジネスでいえば、プロジェクト開始時のグラウンドルールや評価基準の明確化にあたります。「何をやってよくて、何をしてはいけないか」を最初に全員で合意しておくことで、メンバーは余計な疑心暗鬼を持たず、目の前の仕事に集中できるようになります。' }
+            ]
+          },
+          {
+            title: '第3章：「決める権限」を一本化し、意思決定のスピードを上げる',
+            paras: [
+              { text: 'ルールをつくっても、それを解釈し、最終判断を下す存在がいなければ組織は動きません。ホッブズは、バラバラな個人の意見をひとつに束ねる強力な意思決定機関の必要性を説きました。' },
+              { text: '会議で全員が意見を出し合ったものの、誰も決断できずに結論が先送りされるケースは少なくありません。' },
+              { text: '優れた組織では、現場の意見をしっかり集めたうえで、「最終的な決断は誰が下すのか」という権限と責任の所在が明確になっています。決める権限を一本化することで、迷いがなくなり、組織全体のスピードが劇的に上がります。' }
+            ]
+          },
+          {
+            title: '第4章：ルールは人を縛るためではなく、「自由」を守るためにある',
+            paras: [
+              { text: '「ルールや管理を強めると、現場の自由や創造性が失われるのではないか」と心配するリーダーも多いでしょう。' },
+              { text: 'しかしホッブズは逆だと考えました。ルールがない無秩序な状態では、声の大きい人や攻撃的な人だけが得をし、真面目に働く人の自由が奪われてしまいます。' },
+              { text: '明確なルールと公平な評価があるからこそ、メンバーは「理不尽な攻撃を受けない」という安心感の中で、思い切って新しい挑戦ができるのです。ルールとは、メンバーを縛る鎖ではなく、全員の自由と挑戦を守るための防波堤なのです。' }
+            ]
+          },
+          {
+            title: 'まとめ：明日から何を変えるか',
+            paras: [
+              { text: 'ここまで『リヴァイアサン』の核心を4つの章で振り返ってきました。最後に、明日からすぐに取り組める3つのアクションをお伝えします。' },
+              { text: '1つ目は、「新しいプロジェクトやチームを始める際、個人の善意に頼らず、最初に連絡手段や役割分担のルールを明文化すること」。' },
+              { text: '2つ目は、「会議や業務の進め方で迷いが出ないよう、最終的な意思決定者が誰なのかを明確にすること」。' },
+              { text: '3つ目は、「ルールをつくるとき、管理するためではなく、メンバーが安心して挑戦できる環境を守るためという目的を共有すること」。' },
+              { text: '個人の人間力だけでなく、組織を支える「仕組みとルール」を設計すること。ぜひ明日のチーム運営から、『リヴァイアサン』の知恵を取り入れてみてください。' }
+            ]
+          }
+        ]
       }
     };
 
@@ -782,6 +1210,7 @@ footer{border-top:1px solid var(--line-2)}
     var dragging = false;
 
     function curBook() { return BOOKS[state.bookKey]; }
+    function isLockedBook() { return !curBook().isFree && !isDemoUnlocked; }
     function cur() { return audios[state.mode]; }
 
     function track(action, extra) {
@@ -800,30 +1229,56 @@ footer{border-top:1px solid var(--line-2)}
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // 本のコンテンツ（ダイジェスト・目次・全文テキスト・プレイヤー章リスト）を描画
+    // ジャンル別フィルター
+    document.querySelectorAll('.genre-btn').forEach(function (gBtn) {
+      gBtn.addEventListener('click', function () {
+        var genre = gBtn.dataset.genre;
+        document.querySelectorAll('.genre-btn').forEach(function (b) {
+          b.setAttribute('aria-selected', b === gBtn ? 'true' : 'false');
+        });
+        document.querySelectorAll('.shelf-card').forEach(function (card) {
+          var match = (genre === 'all' || card.dataset.genre === genre);
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // 本のコンテンツ描画
     function renderBookContent() {
       var b = curBook();
+      var locked = isLockedBook();
 
       // 本選択ボタンの状態更新
       document.querySelectorAll('.js-book-btn').forEach(function (btn) {
         btn.setAttribute('aria-selected', btn.dataset.book === state.bookKey ? 'true' : 'false');
       });
 
-      // プレイヤーのタイトル・メタ情報
+      // 有料会員ロック表示制御
+      document.getElementById('js-pro-banner').classList.toggle('show', locked);
+      document.getElementById('js-player-lock').classList.toggle('show', locked);
+
+      // プレイヤーのタイトル・メタ情報（ヒーロープレイヤーは常に無料公開中の2冊を表示）
       document.querySelectorAll('.js-p-title').forEach(function (el) {
-        el.textContent = el.closest('[data-pid="hero"]') ? b.shortTitle : b.fullTitle;
+        if (el.closest('[data-pid="hero"]')) {
+          var hb = BOOKS[state.bookKey].isFree ? BOOKS[state.bookKey] : BOOKS.gakumon;
+          el.textContent = hb.shortTitle;
+        } else {
+          el.textContent = b.fullTitle;
+        }
       });
       document.querySelectorAll('.js-p-meta').forEach(function (el) {
         if (el.closest('[data-pid="hero"]')) {
-          el.textContent = b.author + ' ・ 全6章';
+          var hb = BOOKS[state.bookKey].isFree ? BOOKS[state.bookKey] : BOOKS.gakumon;
+          el.textContent = hb.author + ' ・ 全6章';
         } else {
-          el.textContent = b.radioSrc ? 'ラジオ対談で聴く、または全文テキストと一緒に朗読で聴く' : '全文テキストと一緒に高音質な朗読で聴く';
+          el.textContent = 'ラジオ対談で聴く、または全文テキストと一緒に朗読で聴く';
         }
       });
 
       // 見出し・メタタグ
       document.getElementById('js-book-heading').innerHTML = esc(b.fullTitle) + '<small>' + esc(b.subTitle) + '</small>';
       document.getElementById('js-book-meta').innerHTML =
+        '<li><b>公開区分</b> ' + (b.isFree ? '無料公開（FREE）' : '🔒 有料会員限定') + '</li>' +
         '<li><b>著者</b> ' + esc(b.author) + '</li>' +
         '<li><b>ジャンル</b> ' + esc(b.genre) + '</li>' +
         '<li><b>所要時間</b> ' + esc(b.time) + '</li>';
@@ -831,8 +1286,11 @@ footer{border-top:1px solid var(--line-2)}
       // 目次（サイドバー＆ヒーロープレイヤー）
       var tocHtml = '';
       var heroChapHtml = '';
+      var heroBook = BOOKS[state.bookKey].isFree ? BOOKS[state.bookKey] : BOOKS.gakumon;
       b.chNames.forEach(function (name, idx) {
         tocHtml += '<li><a href="#ch-' + idx + '" data-ch="' + idx + '">' + esc(name) + '</a></li>';
+      });
+      heroBook.chNames.forEach(function (name, idx) {
         heroChapHtml += '<li><button type="button" class="chap-btn" data-ch="' + idx + '">' + esc(name) + '</button></li>';
       });
       document.getElementById('js-toc-list').innerHTML = tocHtml;
@@ -840,7 +1298,7 @@ footer{border-top:1px solid var(--line-2)}
         ul.innerHTML = heroChapHtml;
       });
 
-      // 3分ダイジェスト
+      // 3分ダイジェスト（全5冊とも閲覧可能）
       var digestHtml =
         '<div class="card intro"><p class="quote">' + esc(b.introQuote) + '</p><p>' + esc(b.introBody) + '</p></div>';
       b.points.forEach(function (pt, idx) {
@@ -858,22 +1316,35 @@ footer{border-top:1px solid var(--line-2)}
         '</ul></div>';
       document.getElementById('js-digest-container').innerHTML = digestHtml;
 
-      // 全文テキスト
+      // 全文テキスト（有料ロック時は「はじめに」まで表示し、第1章以降にロックボックスを表示）
       var ftHtml =
         '<p class="ft-title rd" data-ch="0" style="margin-top:18px">' + esc(b.ftHeadTitle) + '</p>' +
         '<p class="ft-sub rd" data-ch="0">' + esc(b.ftHeadSub) + '</p>' +
         '<p class="ft-note">朗読verで再生すると、読んでいる段落がハイライトされます。各章の「この章から朗読」から、その章の頭から聴けます。</p>';
 
       b.chapters.forEach(function (ch, idx) {
+        if (locked && idx > 0) return;
         ftHtml +=
           '<section id="ch-' + idx + '" class="chapter" data-ch="' + idx + '">' +
           '<div class="ch-head"><h4 class="rd" data-ch="' + idx + '">' + esc(ch.title) + '</h4>' +
-          '<button type="button" class="ch-play" data-ch="' + idx + '">▶ この章から朗読</button></div>';
+          (locked ? '' : '<button type="button" class="ch-play" data-ch="' + idx + '">▶ この章から朗読</button>') +
+          '</div>';
         ch.paras.forEach(function (p) {
           ftHtml += '<p class="rd' + (p.quote ? ' ft-quote' : '') + '" data-ch="' + idx + '">' + esc(p.text) + '</p>';
         });
         ftHtml += '</section>';
       });
+
+      if (locked) {
+        ftHtml +=
+          '<div class="lock-box">' +
+          '<div class="lock-icon" aria-hidden="true">🔒</div>' +
+          '<h4>第1章〜まとめの全文と音声は会員限定です</h4>' +
+          '<p>14日間の無料トライアルに登録すると、『' + esc(b.shortTitle) + '』を含む全5タイトルのラジオ対談ver・朗読ver・全文テキストをすべてお楽しみいただけます。</p>' +
+          '<a class="btn btn-accent" href="#cta" data-cta="fulltext_lock_trial" data-plan="standard">14日間無料で続きを読む・聴く</a>' +
+          '</div>';
+      }
+
       document.getElementById('js-fulltext-container').innerHTML = ftHtml;
 
       // DOM再取得とイベント再設定
@@ -890,6 +1361,7 @@ footer{border-top:1px solid var(--line-2)}
         btn.addEventListener('click', function () {
           var p = btn.closest('.mplayer');
           if (p) state.pid = p.dataset.pid;
+          if (isLockedBook()) switchBook('gakumon');
           var ch = +btn.dataset.ch;
           if (state.mode !== 'read') setMode('read');
           playFrom(curBook().readParaTimes[chapterStart[ch]]);
@@ -899,6 +1371,7 @@ footer{border-top:1px solid var(--line-2)}
 
       document.querySelectorAll('.ch-play').forEach(function (btn) {
         btn.addEventListener('click', function () {
+          if (isLockedBook()) return;
           state.pid = 'book';
           if (state.mode !== 'read') setMode('read');
           var ch = +btn.dataset.ch;
@@ -920,15 +1393,15 @@ footer{border-top:1px solid var(--line-2)}
       errors.read = false;
 
       var b = curBook();
-      if (b.radioSrc) {
+      if (!isLockedBook()) {
         audios.radio.src = b.radioSrc;
         audios.radio.load();
+        audios.read.src = b.readSrc;
+        audios.read.load();
       } else {
         audios.radio.removeAttribute('src');
-        state.mode = 'read';
+        audios.read.removeAttribute('src');
       }
-      audios.read.src = b.readSrc;
-      audios.read.load();
 
       renderBookContent();
       render();
@@ -953,7 +1426,7 @@ footer{border-top:1px solid var(--line-2)}
 
     function syncHighlight() {
       var a = audios.read;
-      var i = (state.mode === 'read' && !(a.paused && a.currentTime === 0)) ? paraAt(a.currentTime) : -1;
+      var i = (state.mode === 'read' && !isLockedBook() && !(a.paused && a.currentTime === 0)) ? paraAt(a.currentTime) : -1;
       if (i === state.para) return;
       state.para = i;
       paras.forEach(function (p, j) { p.classList.toggle('reading', j === i); });
@@ -964,16 +1437,16 @@ footer{border-top:1px solid var(--line-2)}
 
     function render() {
       var b = curBook();
+      var locked = isLockedBook();
       var a = cur();
       var ch = currentChapter();
       var err = errors[state.mode];
-      var playing = !a.paused;
+      var playing = !a.paused && !locked;
       syncHighlight();
 
       players.forEach(function (p) {
         p.querySelectorAll('.tab').forEach(function (t) {
-          var isRadio = t.dataset.mode === 'radio';
-          t.disabled = isRadio && !b.radioSrc;
+          t.disabled = locked;
           t.setAttribute('aria-selected', t.dataset.mode === state.mode ? 'true' : 'false');
         });
         var play = p.querySelector('.p-play');
@@ -981,14 +1454,15 @@ footer{border-top:1px solid var(--line-2)}
         var seek = p.querySelector('.p-seek');
         var msg;
 
-        play.disabled = err;
-        stop.disabled = err;
-        seek.disabled = err;
+        play.disabled = err || locked;
+        stop.disabled = err || locked;
+        seek.disabled = err || locked;
         seek.max = isFinite(a.duration) ? a.duration : 0;
         if (!dragging) seek.value = a.currentTime;
         p.querySelector('.p-time').textContent = fmt(a.currentTime) + ' / ' + fmt(a.duration);
 
-        if (err) msg = '音声を読み込めませんでした。時間をおいて再度お試しください。';
+        if (locked) msg = '🔒 この本は会員限定コンテンツです。';
+        else if (err) msg = '音声を読み込めませんでした。時間をおいて再度お試しください。';
         else if (state.mode === 'radio') {
           msg = playing ? '🎧 再生中：ラジオ対談ver' : '対談形式で、本の要点をわかりやすく解説します。';
         } else {
@@ -1007,7 +1481,7 @@ footer{border-top:1px solid var(--line-2)}
       });
 
       tocLinks.forEach(function (l) {
-        l.classList.toggle('active', state.mode === 'read' && +l.dataset.ch === ch);
+        l.classList.toggle('active', !locked && state.mode === 'read' && +l.dataset.ch === ch);
       });
     }
 
@@ -1023,13 +1497,14 @@ footer{border-top:1px solid var(--line-2)}
         render();
       });
       a.addEventListener('error', function () {
-        if (m === 'radio' && !curBook().radioSrc) return;
+        if (isLockedBook()) return;
         errors[m] = true;
         render();
       });
     });
 
     function play() {
+      if (isLockedBook()) return;
       var a = cur();
       Object.keys(audios).forEach(function (m) { if (audios[m] !== a) audios[m].pause(); });
       a.playbackRate = state.rate;
@@ -1038,13 +1513,13 @@ footer{border-top:1px solid var(--line-2)}
     }
 
     function playFrom(t) {
+      if (isLockedBook()) return;
       cur().currentTime = Math.max(0, t);
       play();
     }
 
     function setMode(m) {
-      if (m === state.mode) return;
-      if (m === 'radio' && !curBook().radioSrc) return;
+      if (m === state.mode || isLockedBook()) return;
       audios.radio.pause();
       audios.read.pause();
       state.mode = m;
@@ -1052,7 +1527,6 @@ footer{border-top:1px solid var(--line-2)}
       track('mode_switch');
     }
 
-    // 本選択ボタンのイベント
     document.querySelectorAll('.js-book-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         switchBook(btn.dataset.book);
@@ -1064,11 +1538,16 @@ footer{border-top:1px solid var(--line-2)}
       function own() { state.pid = pid; }
 
       p.querySelectorAll('.tab').forEach(function (t) {
-        t.addEventListener('click', function () { own(); setMode(t.dataset.mode); });
+        t.addEventListener('click', function () {
+          own();
+          if (pid === 'hero' && isLockedBook()) switchBook('gakumon');
+          setMode(t.dataset.mode);
+        });
       });
 
       p.querySelector('.p-play').addEventListener('click', function () {
         own();
+        if (pid === 'hero' && isLockedBook()) switchBook('gakumon');
         if (cur().paused) { play(); track('play'); } else { cur().pause(); track('pause'); }
       });
 
