@@ -866,7 +866,7 @@
 <body>
 
   <div id="demoBanner" class="demo-banner">
-    🔓 デモモード有効中：全6冊の音声・本文連動プレイヤーを制限なしで試聴できます
+    🔓 デモモード有効中：全9冊の音声・本文連動プレイヤーを制限なしで試聴できます
   </div>
 
   <!-- Header -->
@@ -880,7 +880,7 @@
       </a>
       <nav class="nav-links">
         <a href="#features">特徴</a>
-        <a href="#library">ラインナップ（全6冊・2冊無料）</a>
+        <a href="#library">ラインナップ（全9冊・2冊無料）</a>
         <a href="#howto">使い方</a>
         <a href="#pricing">料金</a>
         <a href="#faq">よくある質問</a>
@@ -954,16 +954,16 @@
     <!-- Library -->
     <section id="library">
       <div class="container">
-        <div class="section-eyebrow">LIBRARY | 公開中のラインナップ（全6冊）</div>
+        <div class="section-eyebrow">LIBRARY | 公開中のラインナップ（全9冊）</div>
         <h2 class="section-title">ジャンル・悩みから本を選ぶ</h2>
         <p class="section-subtitle">まずは無料公開中の2冊で「ラジオ対談＋朗読テキスト連動」を体験できます</p>
 
         <div class="filter-bar">
           <span class="filter-label">ジャンル：</span>
-          <button class="filter-btn active" onclick="filterBooks('all', this)">すべて（6冊）</button>
-          <button class="filter-btn" onclick="filterBooks('career', this)">キャリア・戦略（無料公開）</button>
-          <button class="filter-btn" onclick="filterBooks('mental', this)">メンタル・感情管理</button>
-          <button class="filter-btn" onclick="filterBooks('leadership', this)">リーダーシップ・組織論</button>
+          <button class="filter-btn active" onclick="filterBooks('all', this)">すべて（9冊）</button>
+          <button class="filter-btn" onclick="filterBooks('career', this)">キャリア・戦略（3冊）</button>
+          <button class="filter-btn" onclick="filterBooks('mental', this)">メンタル・感情管理（3冊）</button>
+          <button class="filter-btn" onclick="filterBooks('leadership', this)">リーダーシップ・組織論（3冊）</button>
         </div>
 
         <div class="books-grid" id="booksGrid">
@@ -1042,6 +1042,45 @@
               <h3 class="book-card-title">15分でわかる『君主論』</h3>
               <div class="book-card-author">ニッコロ・マキャベリ ・ ラジオ＆朗読</div>
               <p class="book-card-summary">綺麗事だけではチームは守れない。変化の激しい修羅場を生き抜くリアルなリーダーシップの教科書。</p>
+            </div>
+          </div>
+
+          <!-- Book 7 -->
+          <div class="book-card" data-book="seneca" data-genre="mental" onclick="handleBookCardClick('seneca')">
+            <div>
+              <div class="book-card-top">
+                <span class="tag-genre">時間術・優先順位</span>
+                <span class="tag-lock">🔒 会員限定</span>
+              </div>
+              <h3 class="book-card-title">15分でわかる『人生の短さについて』</h3>
+              <div class="book-card-author">セネカ ・ ラジオ＆朗読</div>
+              <p class="book-card-summary">時間は足りないのではない、他人の都合に浪費しているだけだ。残業や情報過多から自分を取り戻す時間術。</p>
+            </div>
+          </div>
+
+          <!-- Book 8 -->
+          <div class="book-card" data-book="alain" data-genre="mental" onclick="handleBookCardClick('alain')">
+            <div>
+              <div class="book-card-top">
+                <span class="tag-genre">感情コントロール</span>
+                <span class="tag-lock">🔒 会員限定</span>
+              </div>
+              <h3 class="book-card-title">15分でわかる『幸福論』</h3>
+              <div class="book-card-author">アラン ・ ラジオ＆朗読</div>
+              <p class="book-card-summary">幸福だから笑うのではない、笑うから幸福なのだ。職場の人間関係やストレスに動じず自分の機嫌を取る技術。</p>
+            </div>
+          </div>
+
+          <!-- Book 9 -->
+          <div class="book-card" data-book="gorin" data-genre="career" onclick="handleBookCardClick('gorin')">
+            <div>
+              <div class="book-card-top">
+                <span class="tag-genre">戦略・プロ意識</span>
+                <span class="tag-lock">🔒 会員限定</span>
+              </div>
+              <h3 class="book-card-title">15分でわかる『五輪書』</h3>
+              <div class="book-card-author">宮本武蔵 ・ ラジオ＆朗読</div>
+              <p class="book-card-summary">生涯無敗の剣豪が遺した勝負の原理原則。基本の型と水のような柔軟性で変化の時代を勝ち抜く実践書。</p>
             </div>
           </div>
         </div>
@@ -1189,8 +1228,8 @@
         title: "学問のすゝめ",
         meta: "福澤諭吉 ・ 全6章",
         isFree: true,
-        radioSrc: "audio/gakumon.m4a",
-        readingSrc: "audio/gakumon-reading.m4a",
+        radioSrc: "gakumon.m4a",
+        readingSrc: "gakumon-reading.m4a",
         chapters: [
           { title: "はじめに 有名な一文の「続き」", time: 0 },
           { title: "第1章 天は人の上に人を造らず", time: 145 },
@@ -1200,7 +1239,7 @@
           { title: "まとめ 現代のキャリアへの活かし方", time: 830 }
         ],
         paragraphs: [
-          "MOKUJI本店。15分でわかる、学問のすゝめ。福澤諭吉。",
+          "モクジ本店。15分でわかる、学問のすゝめ。福澤諭吉。",
           "「天は人の上に人を造らず、人の下に人を造らず」と言えり。しかしこの有名な一文には、厳しい現実を突きつける続きがあります。",
           "人は生まれながらにして貴賤貧富の別なし。ただ学問を勤めて物事をよく知る者は貴人となり富人となり、無学なる者は貧人となり下人となるなり。",
           "つまり、生まれた瞬間のスタートラインは平等でも、その後の「学び」によって人生の格差が生まれると福澤諭吉は説きました。",
@@ -1213,8 +1252,8 @@
         title: "孫子",
         meta: "孫武 ・ 全6章",
         isFree: true,
-        radioSrc: "audio/sonshi.m4a",
-        readingSrc: "audio/sonshi-reading.m4a",
+        radioSrc: "sonshi.m4a",
+        readingSrc: "sonshi-reading.m4a",
         chapters: [
           { title: "はじめに 戦わずして勝つ戦略とは", time: 0 },
           { title: "第1章 彼を知り己を知れば百戦殆うからず", time: 150 },
@@ -1224,7 +1263,7 @@
           { title: "まとめ 消耗戦から抜け出す仕事術", time: 840 }
         ],
         paragraphs: [
-          "MOKUJI本店。15分でわかる、孫子。孫武。",
+          "モクジ本店。15分でわかる、孫子。孫武。",
           "約2500年前に書かれた兵法書『孫子』の最大のテーマは、「いかに戦わずに勝つか」です。",
           "百戦百勝は善の善なるものに非ざるなり。戦わずして人の兵を屈するは善の善なるものなり。",
           "ライバルと正面からぶつかり合えば、たとえ勝っても自軍は大きく消耗します。ビジネスでも価格競争や消耗戦は避けるべきです。",
@@ -1237,8 +1276,8 @@
         title: "自省録",
         meta: "マルクス・アウレリウス ・ 全5章",
         isFree: false,
-        radioSrc: "audio/jiseiroku.m4a",
-        readingSrc: "audio/jiseiroku-reading.m4a",
+        radioSrc: "jiseiroku.m4a",
+        readingSrc: "jiseiroku-reading.m4a",
         chapters: [
           { title: "はじめに 皇帝が戦場で書いたメンタル日記", time: 0 },
           { title: "第1章 コントロールできることだけに集中する", time: 180 },
@@ -1247,7 +1286,7 @@
           { title: "まとめ 折れない心の作り方", time: 760 }
         ],
         paragraphs: [
-          "MOKUJI本店。15分でわかる、自省録。マルクス・アウレリウス。",
+          "モクジ本店。15分でわかる、自省録。マルクス・アウレリウス。",
           "ローマ帝国の頂点に立ちながら、疫病や戦乱に苦しみ続けた皇帝が、自分自身を励ますために綴ったメモが『自省録』です。",
           "朝起きたら、自分にこう言い聞かせよ。今日出会う人の中には、恩知らずで、傲慢で、利己的な人間がいるだろう、と。",
           "他人の性格や言動は、自分ではコントロールできません。変えられないものに怒りを感じるのは、エネルギーの無駄遣いです。",
@@ -1259,8 +1298,8 @@
         title: "論語",
         meta: "孔子 ・ 全5章",
         isFree: false,
-        radioSrc: "audio/rongo.m4a",
-        readingSrc: "audio/rongo-reading.m4a",
+        radioSrc: "rongo.m4a",
+        readingSrc: "rongo-reading.m4a",
         chapters: [
           { title: "はじめに 2500年読み継がれる人間力の原点", time: 0 },
           { title: "第1章 巧言令色鮮し仁（信頼の作り方）", time: 170 },
@@ -1269,7 +1308,7 @@
           { title: "まとめ チームから慕われるリーダーの条件", time: 740 }
         ],
         paragraphs: [
-          "MOKUJI本店。15分でわかる、論語。孔子。",
+          "モクジ本店。15分でわかる、論語。孔子。",
           "『論語』は、厳しい乱世の中で「人と人がどうすれば信頼し合い、良い組織を作れるか」を説いた人間学の教科書です。",
           "巧言令色、鮮し仁。口先ばかりが上手で愛想が良い人には、本当の誠実さが欠けていることが多いと孔子は戒めました。",
           "また「過ちて改めざる、これを過ちという」。失敗すること自体は恥ではなく、プライドが邪魔をして修正しないことこそが本当の失敗です。",
@@ -1281,8 +1320,8 @@
         title: "リヴァイアサン",
         meta: "トマス・ホッブズ ・ 全5章",
         isFree: false,
-        radioSrc: "audio/leviathan.m4a",
-        readingSrc: "audio/leviathan-reading.m4a",
+        radioSrc: "leviathan.m4a",
+        readingSrc: "leviathan-reading.m4a",
         chapters: [
           { title: "はじめに なぜ優秀な組織が崩壊するのか", time: 0 },
           { title: "第1章 万人の万人に対する闘争", time: 180 },
@@ -1291,7 +1330,7 @@
           { title: "まとめ 心理的安全性とルールのバランス", time: 750 }
         ],
         paragraphs: [
-          "MOKUJI本店。15分でわかる、リヴァイアサン。トマス・ホッブズ。",
+          "モクジ本店。15分でわかる、リヴァイアサン。トマス・ホッブズ。",
           "ルールも共通の裁定者もない状態では、人は疑心暗鬼に陥り「万人の万人に対する闘争」が起きるとホッブズは分析しました。",
           "ビジネス組織でも、役割や評価基準が曖昧なまま放置すると、部署間の押し付け合いや足の引っ張り合いが生まれます。",
           "だからこそ、メンバーが安心して挑戦できるように、明確なルールと権限設計という「社会契約」を結ぶ必要があります。",
@@ -1302,8 +1341,8 @@
         title: "君主論",
         meta: "ニッコロ・マキャベリ ・ 全6章",
         isFree: false,
-        radioSrc: "audio/kunshuron.m4a",
-        readingSrc: "audio/kunshuron-reading.m4a",
+        radioSrc: "kunshuron.m4a",
+        readingSrc: "kunshuron-reading.m4a",
         chapters: [
           { title: "はじめに なぜ「良い人」だけではリーダーが務まらないのか", time: 0 },
           { title: "第1章 理想論ではなく、現実の人間を直視する", time: 170 },
@@ -1320,6 +1359,75 @@
           "第2章。愛されるリーダーより、舐められないリーダーになる。ここでの「恐れられる」とはパワハラではなく、「決めたルールは必ず実行される」という一貫した厳格さを持つことです。",
           "第3章。ライオンの怖さと、キツネの賢さを使い分ける。批判を恐れずに断行する決断力と、利害関係やリスクを先読みして交渉する戦略眼の使い分けが求められます。",
           "第4章。変化する時代に適応し、過去の成功体験を捨てる。これまでの成功パターンに固執せず、環境に合わせて自分のスタイルを柔軟に変え続けることこそが、不確実な時代を生き残るリーダーの条件です。"
+        ]
+      },
+      seneca: {
+        title: "人生の短さについて",
+        meta: "セネカ ・ 全6章",
+        isFree: false,
+        radioSrc: "seneca.m4a",
+        readingSrc: "seneca-reading.m4a",
+        chapters: [
+          { title: "はじめに 時間は短いのではない、浪費しているだけだ", time: 0 },
+          { title: "第1章 他人のために自分の時間を差し出さない", time: 170 },
+          { title: "第2章 多忙という名の「現実逃避」をやめる", time: 350 },
+          { title: "第3章 未来への先送りをやめ、今この瞬間を生きる", time: 540 },
+          { title: "第4章 知恵を学び、自分の軸を持つ", time: 730 },
+          { title: "まとめ 明日から何を変えるか", time: 890 }
+        ],
+        paragraphs: [
+          "モクジ本店。15分でわかる、人生の短さについて。ルキウス・アンナエウス・セネカ。",
+          "私たちが持っている時間は短いのではない。私たちがその多くを浪費しているのだ。残業や情報過多に振り回されず、自分の人生の主導権を取り戻すための知恵を解説します。",
+          "第1章。他人のために自分の時間を差し出さない。一度失ったら二度と戻らない「時間」だけは、他人の都合や見栄のために気前よく差し出してしまいがちです。",
+          "第2章。多忙という名の「現実逃避」をやめる。目の前の雑務や通知を処理する「多忙な怠惰」から抜け出し、自分のキャリアと向き合う静かな時間を持つことが不可欠です。",
+          "第3章。未来への先送りをやめ、今この瞬間を生きる。私たちが確実にコントロールできるのは「今、この瞬間」だけです。1日1日を完結した人生のように濃密に生きること。",
+          "第4章。知恵を学び、自分の軸を持つ。時代を超えて読み継がれてきた古典に触れることで、自分の判断基準という揺るがない軸ができます。"
+        ]
+      },
+      alain: {
+        title: "幸福論",
+        meta: "アラン ・ 全6章",
+        isFree: false,
+        radioSrc: "alain.m4a",
+        readingSrc: "alain-reading.m4a",
+        chapters: [
+          { title: "はじめに 幸福だから笑うのではない、笑うから幸福なのだ", time: 0 },
+          { title: "第1章 不機嫌は「悪」であり、上機嫌は「義務」である", time: 170 },
+          { title: "第2章 感情を直接変えようとせず、まず「体」を動かす", time: 350 },
+          { title: "第3章 起きてもいない未来の不安を想像しない", time: 540 },
+          { title: "第4章 他人の機嫌や評価を自分の問題にしない", time: 730 },
+          { title: "まとめ 明日から何を変えるか", time: 890 }
+        ],
+        paragraphs: [
+          "モクジ本店。15分でわかる、幸福論。アラン。",
+          "悲しいから泣くのではない。泣くから悲しいのだ。幸福だから笑うのではない。笑うから幸福なのだ。職場のストレスに振り回されず、自分の機嫌を自分で取る技術を解説します。",
+          "第1章。不機嫌は「悪」であり、上機嫌は「義務」である。不機嫌はウイルスと同じで職場に伝染します。まず「上機嫌な振る舞い」を先に行うことがプロとしての第一歩です。",
+          "第2章。感情を直接変えようとせず、まず「体」を動かす。不安や怒りを感じたときは、背筋を伸ばし、深呼吸をして物理的に体の状態を変えることが効果的です。",
+          "第3章。起きてもいない未来の不安を想像しない。頭の中で最悪のシナリオを再生するのをやめ、今目の前で手を動かせる小さな作業に集中しましょう。",
+          "第4章。他人の機嫌や評価を自分の問題にしない。相手の不機嫌は「たまたま寝不足なだけ」と生理現象のように捉え、一歩引いて観察しましょう。"
+        ]
+      },
+      gorin: {
+        title: "五輪書",
+        meta: "宮本武蔵 ・ 全6章",
+        isFree: false,
+        radioSrc: "gorin.m4a",
+        readingSrc: "gorin-reading.m4a",
+        chapters: [
+          { title: "はじめに 勝負の本質はビジネスでも剣術でも同じである", time: 0 },
+          { title: "第1章 地の巻 全体像を設計し、基本の「型」を徹底する", time: 170 },
+          { title: "第2章 水の巻 どんな状況にも適応する「柔軟な心」を持つ", time: 350 },
+          { title: "第3章 火の巻 主導権を握り、相手の「拍子」を崩す", time: 540 },
+          { title: "第4章 風の巻・空の巻 他社を知り、迷いのない境地に至る", time: 730 },
+          { title: "まとめ 明日から何を変えるか", time: 890 }
+        ],
+        paragraphs: [
+          "モクジ本店。15分でわかる、五輪書。宮本武蔵。",
+          "千日の稽古を鍛とし、万日の稽古を錬とす。生涯無敗の剣豪・宮本武蔵が晩年に書き残した、あらゆる勝負に勝つための原理原則を解説します。",
+          "第1章。地の巻。全体像を設計し、基本の「型」を徹底する。優れた大工の棟梁のように全体の設計図を引き、基本を無意識にできるレベルまで反復練習することが土台になります。",
+          "第2章。水の巻。どんな状況にも適応する「柔軟な心」を持つ。過去の成功体験や自分の得意パターンに固執せず、相手や環境に合わせてアプローチを自在に変える水のような柔軟性が最強の武器です。",
+          "第3章。火の巻。主導権を握り、相手の「拍子」を崩す。商談や会議でも相手の反応や空気のリズムを読み取り、先手を打って場を動かすことが勝利につながります。",
+          "第4章。風の巻・空の巻。競合他社を客観的に研究したうえで、本番ではすべての雑念を手放し、目の前の現実にまっすぐ向き合うことで最高のパフォーマンスを発揮できます。"
         ]
       }
     };
@@ -1382,12 +1490,10 @@
       document.getElementById('playerTitle').textContent = book.title;
       document.getElementById('playerMeta').textContent = book.meta;
 
-      // Update top tabs active state
       document.querySelectorAll('.book-tab-btn').forEach(btn => btn.classList.remove('active'));
       const activeTab = document.getElementById('tab-' + bookKey);
       if (activeTab) activeTab.classList.add('active');
 
-      // Update library cards active state
       document.querySelectorAll('.book-card').forEach(card => {
         card.classList.toggle('selected', card.dataset.book === bookKey);
       });
@@ -1537,7 +1643,7 @@
       if (e) e.preventDefault();
       document.getElementById('modalIcon').textContent = '🎧';
       document.getElementById('modalTitle').textContent = '14日間無料トライアル';
-      document.getElementById('modalDesc').textContent = 'メールアドレスを入力すると、全6冊のラインナップが14日間無料で聴き放題になる招待リンクをお送りします。';
+      document.getElementById('modalDesc').textContent = 'メールアドレスを入力すると、全9冊のラインナップが14日間無料で聴き放題になる招待リンクをお送りします。';
       document.getElementById('modalSuccess').style.display = 'none';
       document.getElementById('trialForm').style.display = 'block';
       document.getElementById('modalOverlay').classList.add('open');
